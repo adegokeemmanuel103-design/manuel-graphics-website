@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Manuel Graphics — Design With Purpose</title>
+<meta name="description" content="Manuel Graphics creates distinctive logos, flyers, business cards and professional graphic designs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#111110;
+  --paper:#f4f0e9;
+  --red:#a52a32;
+  --gold:#b79a64;
+  --muted:#aaa49a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--black)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.topbar{background:var(--black);color:white;padding:13px 6%;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+header{background:var(--paper);padding:22px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd5ca}
+.logo{font-weight:700;font-size:20px;letter-spacing:-1px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:25px;align-items:center;font-size:12px;font-weight:600}
+nav a:hover{color:var(--red)}
+.nav-order{background:var(--black);color:white;padding:12px 18px}
+.hero{background:var(--black);color:white;padding:85px 8% 90px;position:relative;overflow:hidden}
+.hero:after{content:"MG";position:absolute;right:-15px;top:5px;font-family:Georgia;font-size:260px;color:#ffffff08;font-weight:bold;pointer-events:none}
+.eyebrow{color:#c6a875;text-transform:uppercase;letter-spacing:4px;font-size:10px;margin-bottom:28px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,94px);line-height:1.04;max-width:850px;font-weight:500;position:relative;z-index:1}
+.hero h1 em{color:#c5a36b;font-weight:500}
+.hero-desc{color:#c1bcb4;max-width:440px;font-size:14px;line-height:1.9;margin-top:28px}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 23px;background:var(--red);color:white;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--red);cursor:pointer}
+.btn-outline{background:transparent;border-color:#777;color:white}
+.section{padding:85px 8%}
+.section-dark{background:var(--black);color:white}
+.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:42px}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:13px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);font-weight:500;line-height:1.15}
+.section-head p{max-width:320px;font-size:12px;line-height:1.8;color:#777}
+.section-dark .section-head p{color:#aaa}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.intro-copy{font-family:'Playfair Display',serif;font-size:30px;line-height:1.5}
+.intro-copy em{color:var(--red)}
+.intro-note{font-size:13px;line-height:2;color:#706b64;margin-top:20px}
+.intro-mark{min-height:290px;background:#e7ded1;display:flex;align-items:center;justify-content:center;position:relative}
+.intro-mark strong{font-family:Georgia;font-size:125px;color:var(--red);letter-spacing:-12px}
+.intro-mark small{position:absolute;bottom:22px;right:22px;font-size:9px;letter-spacing:3px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#393735;border:1px solid #393735}
+.service{background:#171716;padding:24px 20px;min-height:155px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.service:hover{background:#25211e}
+.service-number{color:var(--gold);font-size:10px}
+.service h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;margin:18px 0}
+.service-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d0c8bb}
+.service-bottom strong{color:white;font-size:15px}
+.order-link{color:#d1ad72;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.price-note{font-size:11px;color:#aaa;margin-top:18px;line-height:1.8}
+.portfolio-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.portfolio-item{min-height:260px;background:#d9cbb8;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;position:relative;overflow:hidden}
+.portfolio-item:nth-child(2){background:#a52a32;color:white}
+.portfolio-item:nth-child(3){background:#202020;color:white}
+.portfolio-item:nth-child(4){background:#dfd5c5}
+.portfolio-item h3{font-family:'Playfair Display',serif;font-size:35px;font-weight:500}
+.portfolio-item p{font-size:9px;letter-spacing:3px;margin-top:12px;text-transform:uppercase}
+.portfolio-item .sample{font-size:75px;font-family:Georgia}
+.portfolio-grid .portfolio-item:first-child{grid-row:span 2;min-height:540px}
+.portfolio-label{position:absolute;bottom:17px;left:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.order-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.order-info p{color:#bbb;font-size:13px;line-height:2;margin-top:20px;max-width:390px}
+.payment{border:1px solid #49443e;padding:22px;margin-top:25px}
+.payment strong{display:block;font-family:'Playfair Display',serif;font-size:22px;margin:12px 0}
+.payment small{color:#b8aea0;line-height:1.8}
+form{background:#f9f6f0;color:#171716;padding:30px}
+form h3{font-family:'Playfair Display',serif;font-size:27px;margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #d8d0c4;background:transparent;color:#171716;outline:none;font-size:13px}
+.field textarea{min-height:90px;resize:vertical}
+.field select option{background:white;color:black}
+form .btn{width:100%}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-grid p{font-size:13px;line-height:2;color:#777;margin-top:18px}
+.contact-link{display:inline-block;margin-top:25px;color:var(--red);font-size:12px;border-bottom:1px solid var(--red);padding-bottom:7px}
+footer{background:#0b0b0a;color:white;padding:35px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;color:#aaa}
+footer strong{color:white}
+@media(max-width:700px){
+ header{padding:18px 5%;flex-wrap:wrap;gap:17px}
+ nav{width:100%;gap:17px;overflow-x:auto;padding-bottom:5px}
+ nav a{white-space:nowrap}
+ .hero{padding:72px 7%}
+ .hero:after{font-size:170px;top:40px}
+ .section{padding:65px 7%}
+ .section-head{display:block}
+ .section-head p{margin-top:15px}
+ .intro-grid,.order-layout,.contact-grid{grid-template-columns:1fr;gap:30px}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .portfolio-grid{grid-template-columns:1fr}
+ .portfolio-grid .portfolio-item:first-child{grid-row:auto;min-height:300px}
+ .portfolio-item{min-height:230px}
+}
+@media(max-width:390px){.service-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Independent Creative Studio · Nigeria</div>
+
+<header>
+  <a class="logo" href="#home">MANUEL<span>.</span>GRAPHICS</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Work</a>
+    <a href="#contact">Contact</a>
+    <a href="#order" class="nav-order">Order Now ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">Visual identity · Graphic design</div>
+  <h1>Good design<br>makes a <em>lasting</em><br>impression.</h1>
+  <p class="hero-desc">We turn ideas into thoughtful visual designs. From business identities to promotional materials, every detail matters.</p>
+  <div class="hero-actions">
+    <a href="#portfolio" class="btn">Explore our work ↗</a>
+    <a href="#services" class="btn btn-outline">Our services</a>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="intro-grid">
+    <div>
+      <div class="kicker">01 / A little about us</div>
+      <div class="intro-copy">Design is more than decoration. It is how a business <em>introduces itself</em> to the world.</div>
+      <p class="intro-note">Manuel Graphics is a creative design business focused on helping individuals, brands and organisations communicate through purposeful visual design. We value clear communication, creativity and professional delivery.</p>
+    </div>
+    <div class="intro-mark">
+      <strong>MG</strong>
+      <small>MANUEL GRAPHICS · EST. DESIGN</small>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="services">
+  <div class="section-head">
+    <div><div class="kicker">02 / What we do</div><h2>Services &amp; pricing.</h2></div>
+    <p>Clear starting prices for quality creative work. Select a service to begin your order.</p>
+  </div>
+  <div class="service-grid" id="serviceGrid"></div>
+  <p class="price-note">Prices are in Nigerian Naira (₦). Company profile pricing starts at ₦11,000. Complex or custom projects may require a separate quotation.</p>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="section-head">
+    <div><div class="kicker">03 / Selected work</div><h2>Ideas made visible.</h2></div>
+    <p>A glimpse of the creative possibilities. Our portfolio will grow with completed client projects.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item"><div><div class="sample">MG</div><h3>Identity<br>with purpose.</h3><p>Brand direction</p></div><span class="portfolio-label">01 / Identity concept</span></div>
+    <div class="portfolio-item"><div><h3>Make it<br>noticeable.</h3><p>Promotional design</p></div><span class="portfolio-label">02 / Campaign concept</span></div>
+    <div class="portfolio-item"><div><div class="sample">Aa</div><h3>Type &amp; detail.</h3><p>Creative direction</p></div><span class="portfolio-label">03 / Typography concept</span></div>
+  </div>
+  <p class="price-note">These are illustrative layout concepts, not photographs of completed client projects.</p>
+</section>
+
+<section class="section section-dark" id="order">
+  <div class="order-layout">
+    <div class="order-info">
+      <div class="kicker">04 / Start a project</div>
+      <h2>Let's make<br>something<br>worth seeing.</h2>
+      <p>Tell us what you have in mind. Choose a service, provide your details and submit your request. We'll contact you to confirm the project before payment.</p>
+      <div class="payment">
+        <div class="kicker">Payment option · Manual transfer</div>
+        <strong>PalmPay</strong>
+        <small>Account name: Billsjet (Adegoke)<br>Account number: To be supplied through the approved payment instructions after order confirmation.<br><br>Always verify payment details before transferring. Orders are processed after payment has been verified.</small>
+      </div>
+    </div>
+    <form id="orderForm">
+      <h3>Project enquiry</h3>
+      <div class="field"><label>Your name</label><input name="name" required placeholder="Enter your name"></div>
+      <div class="field"><label>Email address</label><input name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label>Choose a service</label><select name="service" id="serviceSelect" required><option value="">Select a service</option></select></div>
+      <div class="field"><label>Price</label><input id="priceDisplay" readonly placeholder="Select a service"></div>
+      <div class="field"><label>Describe your project</label><textarea name="details" required placeholder="Tell us what you want designed..."></textarea></div>
+      <button class="btn" type="submit">Send project enquiry ↗</button>
+      <p style="font-size:10px;line-height:1.7;color:#777;margin-top:12px">Submitting opens your email app with your enquiry. Your order is not confirmed until Manuel Graphics responds.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact-grid">
+    <div><div class="kicker">05 / Get in touch</div><h2>Every good project starts with a conversation.</h2></div>
+    <div>
+      <p>Have a question or a project in mind? Contact Manuel Graphics to discuss your design requirements.</p>
+      <a class="contact-link" href="mailto:manuelgraphics103@gmail.com">manuelgraphics103@gmail.com ↗</a><br>
+      <a class="contact-link" href="https://www.tiktok.com/" target="_blank" rel="noopener">Find us on TikTok ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>MANUEL GRAPHICS.</strong>
+  <span>Thoughtful design. Clear communication.</span>
+  <span>© 2026 Manuel Graphics</span>
+</footer>
+
+<script>
+const services = [
+ ["Simple Flyer","₦3,000"],
+ ["Premium Flyer","₦4,500"],
+ ["Flyer Design","₦4,000"],
+ ["Logo Design","₦6,000"],
+ ["Business Card Design","₦5,000"],
+ ["Birthday Design","₦5,000"],
+ ["Invitation Card","₦5,000"],
+ ["Social Media Banner","₦5,000"],
+ ["Event Poster","₦5,000"],
+ ["Church/Event Flyer","₦5,000"],
+ ["YouTube Thumbnail","₦3,000"],
+ ["Company Profile Design","From ₦11,000"]
+];
+
+const grid = document.getElementById("serviceGrid");
+const select = document.getElementById("serviceSelect");
+
+services.forEach((item,index)=>{
+ const card=document.createElement("article");
+ card.className="service";
+ card.innerHTML=`<span class="service-number">SERVICE / ${String(index+1).padStart(2,"0")}</span>
+ <h3>${item[0]}</h3>
+ <div class="service-bottom"><strong>${item[1]}</strong><a class="order-link" href="#order" data-service="${item[0]}">Order ↗</a></div>`;
+ grid.appendChild(card);
+ const option=document.createElement("option");
+ option.value=item[0];
+ option.textContent=item[0]+" — "+item[1];
+ option.dataset.price=item[1];
+ select.appendChild(option);
+});
+
+select.addEventListener("change",()=>{
+ document.getElementById("priceDisplay").value=
+ select.selectedOptions[0].dataset.price || "";
+});
+
+document.querySelectorAll("[data-service]").forEach(link=>{
+ link.addEventListener("click",()=>{
+  select.value=link.dataset.service;
+  select.dispatchEvent(new Event("change"));
+ });
+});
+
+document.getElementById("orderForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const form=new FormData(event.target);
+ const subject=encodeURIComponent("Manuel Graphics Project Enquiry");
+ const body=encodeURIComponent(
+  "New project enquiry\n\n"+
+  "Name: "+form.get("name")+"\n"+
+  "Email: "+form.get("email")+"\n"+
+  "Service: "+form.get("service")+"\n"+
+  "Price: "+document.getElementById("priceDisplay").value+"\n"+
+  "Project details: "+form.get("details")
+ );
+ window.location.href="mailto:manuelgraphics103@gmail.com?subject="+subject+"&body="+body;
+});
+</script>
+</body>
+</html>
