@@ -77,7 +77,14 @@ module.exports = async (req, res) => {
       if (!Number.isInteger(body.size) || body.size < 1 || body.size > 8 * 1024 * 1024) {
         return respond(res, 400, { error: "Portfolio images must be no larger than 8 MB." });
       }
-      const path = `projects/${crypto.randomUUID()}-${safeFileName(body.name || `project.${extension}`)}`;
+      const title = typeof body.title === "string" ? body.title.trim() : "";
+      const projectKey = (title || "project")
+        .normalize("NFKD")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 60) || "project";
+      const path = `projects/${projectKey}/${crypto.randomUUID()}.${extension}`;
       const signed = await createSignedUpload("portfolio", path, body.contentType);
       return respond(res, 200, { path, ...signed });
     }
@@ -88,7 +95,11 @@ module.exports = async (req, res) => {
         body.path.includes("..")) {
       return respond(res, 400, { error: "Enter a title, select a category, and upload an image." });
     }
-    await supabase(`/storage/v1/object/portfolio/${body.path}`, { method: "HEAD" });
+    const { response: imageResponse } = await supabase(
+      `/storage/v1/object/portfolio/${body.path}`,
+      { method: "HEAD" }
+    );
+    if (!imageResponse.ok) return respond(res, 400, { error: "The uploaded project image could not be verified." });
     const { data } = await supabase("/rest/v1/portfolio", {
       method: "POST",
       headers: { Prefer: "return=representation" },

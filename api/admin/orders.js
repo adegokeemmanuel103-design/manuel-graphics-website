@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
     if (!admin) return respond(res, 401, { error: "Administrator sign-in is required." });
     if (req.method === "GET") {
       const { data } = await supabase(
-        "/rest/v1/orders?select=reference,customer_name,customer_whatsapp,service,price_naira,details,status,receipt_path,reference_files,created_at,updated_at&order=created_at.desc"
+        "/rest/v1/orders?select=reference,customer_name,customer_whatsapp,service,price_naira,items,details,status,receipt_path,reference_files,created_at,updated_at&order=created_at.desc"
       );
       return respond(res, 200, { orders: data });
     }

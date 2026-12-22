@@ -20,7 +20,7 @@ button,a{touch-action:manipulation}
 .topbar{background:var(--black);color:white;padding:11px 6%;font-size:10px;letter-spacing:2px;text-transform:uppercase}
 header{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd5ca}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;letter-spacing:.5px}
-.brand img{width:48px;height:48px;object-fit:contain;background:#090909;border-radius:50%}
+.brand img{width:48px;height:48px;object-fit:contain}
 .brand-name span{color:var(--red)}
 nav{display:flex;gap:23px;align-items:center;font-size:12px;font-weight:600}
 nav a:hover,.text-link:hover{color:var(--red)}
@@ -98,6 +98,14 @@ form .btn{width:100%}
 .form-status[data-kind=error],.receipt-status[data-kind=error]{color:#a52a32}
 .form-status[data-kind=success],.receipt-status[data-kind=success]{color:#17643d}
 .form-hint{font-size:10px;line-height:1.7;color:#777;margin-top:10px}
+.order-items{display:grid;gap:8px;margin:10px 0}
+.order-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#eee8df;font-size:12px}
+.order-item strong{white-space:nowrap}
+.remove-item{border:0;background:transparent;color:var(--red);font-size:11px;text-decoration:underline;cursor:pointer;padding:6px}
+.order-total{font-weight:700}
+.order-total input{font-weight:700}
+.add-service{width:100%;margin-bottom:14px}
+.portfolio-image-fallback{height:265px;display:grid;place-items:center;padding:20px;text-align:center;color:#706b64;font-size:12px;background:#e7ded1}
 .receipt-panel{max-width:1180px;margin:28px auto 0;padding:24px;border:1px solid #49443e}
 .receipt-panel h3{font-family:"Playfair Display",serif;font-size:22px;font-weight:500}
 .receipt-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;margin-top:16px}
@@ -118,6 +126,7 @@ footer strong{color:white}
 #lightbox button{position:absolute;top:18px;right:22px;background:#fff;border:0;padding:10px 15px;cursor:pointer}
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr .45fr;gap:20px}.hero-mark img{max-height:220px}.section{padding:64px 7%}.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.receipt-grid{grid-template-columns:1fr 1fr}.service-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){header{padding:12px 5%;flex-wrap:wrap;gap:12px}.brand{font-size:14px}.brand img{width:39px;height:39px}nav{width:100%;gap:16px;overflow-x:auto;padding:3px 0 5px}nav a{white-space:nowrap}.nav-order{padding:9px 12px}.hero{padding:58px 7% 60px}.hero-inner{display:flex;flex-direction:column-reverse;align-items:flex-start}.hero-mark{min-height:0;justify-content:flex-start}.hero-mark img{width:90px;height:90px}.hero-mark .brand-fallback{font-size:63px}.hero h1{font-size:clamp(43px,12vw,62px)}.section-head{display:block}.section-head p{margin-top:13px}.intro-grid,.order-layout,.contact-grid{grid-template-columns:1fr;gap:28px}.intro-mark{min-height:220px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-grid{grid-template-columns:1fr}.portfolio-card img{height:auto;max-height:420px;object-fit:contain}.cta-band{padding:28px 7%;align-items:flex-start;flex-direction:column}.form-row{grid-template-columns:1fr;gap:0}.receipt-grid{grid-template-columns:1fr}.receipt-panel{padding:18px}.section{padding:58px 6%}footer{padding:25px 6%}}
+@media(max-width:640px){.portfolio-image-fallback{height:auto;min-height:220px}}
 @media(max-width:390px){.service-grid{grid-template-columns:1fr}.topbar{font-size:9px}.hero-actions .btn{width:100%}}
 </style>
 </head>
@@ -146,8 +155,8 @@ footer strong{color:white}
         <a href="https://wa.me/2349131410628?text=Hello%20Manuel%20Graphics%2C%20I%27d%20like%20to%20discuss%20a%20design." class="btn btn-outline" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
-    <div class="hero-mark">
-      <img data-brand-logo hidden alt="Manuel Graphics official MG logo">
+      <div class="hero-mark">
+        <img data-brand-logo hidden alt="Manuel Graphics official MG logo" decoding="async">
       <span class="brand-fallback" aria-hidden="true">MG</span>
     </div>
   </div>
@@ -162,7 +171,7 @@ footer strong{color:white}
       <a class="btn btn-dark intro-cta" href="#order">Need a design? Let's get started.</a>
     </div>
     <div class="intro-mark" style="min-height:250px;background:#e7ded1;display:flex;align-items:center;justify-content:center">
-      <img data-brand-logo hidden alt="Manuel Graphics official logo" style="width:min(72%,260px);max-height:230px;object-fit:contain">
+      <img data-brand-logo hidden alt="Manuel Graphics official logo" decoding="async" style="width:min(72%,260px);max-height:230px;object-fit:contain">
       <strong class="intro-fallback">MANUEL<br>GRAPHICS</strong>
     </div>
   </div>
@@ -204,7 +213,7 @@ footer strong{color:white}
         <h3>PalmPay</h3>
         <div class="payment-row"><span>Account name</span><strong id="accountName">Billsjet (Adegoke)</strong><button class="copy-btn" type="button" data-copy="Billsjet (Adegoke)">Copy name</button></div>
         <div class="payment-row"><span>Account number</span><strong id="accountNumber">6681740182</strong><button class="copy-btn" type="button" data-copy="6681740182">Copy number</button></div>
-        <p class="payment-note">Pay the exact amount shown for your selected service. Design work begins only after Manuel Graphics personally confirms the transfer in PalmPay. After paying, submit your receipt and order reference below; a receipt does not automatically approve payment.</p>
+        <p class="payment-note">Pay the combined total shown for your selected services. Design work begins only after Manuel Graphics personally confirms the transfer in PalmPay. After paying, submit one receipt for the complete order below; a receipt does not automatically approve payment.</p>
       </div>
     </div>
     <form id="orderForm">
@@ -213,8 +222,10 @@ footer strong{color:white}
         <div class="field"><label for="customerName">Full name</label><input id="customerName" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your full name"></div>
         <div class="field"><label for="customerWhatsapp">WhatsApp number</label><input id="customerWhatsapp" name="whatsapp" required type="tel" autocomplete="tel" placeholder="+234..."></div>
       </div>
-      <div class="field"><label for="serviceSelect">Choose a design service</label><select name="service" id="serviceSelect" required><option value="">Select a service</option></select></div>
-      <div class="field"><label for="priceDisplay">Price</label><input id="priceDisplay" readonly placeholder="Select a service"></div>
+      <div class="field"><label for="serviceSelect">Choose a design service to add</label><select id="serviceSelect"><option value="">Select a service</option></select></div>
+      <button class="btn btn-dark add-service" id="addService" type="button">Add service to order</button>
+      <div class="field"><label>Selected services · individual prices</label><div class="order-items" id="orderItems" aria-live="polite"><p class="form-hint">No services added yet.</p></div></div>
+      <div class="field order-total"><label for="priceDisplay">Combined total</label><input id="priceDisplay" readonly placeholder="Add a service to see the total"></div>
       <div class="field"><label for="orderDetails">Describe your design requirements</label><textarea id="orderDetails" name="details" required minlength="5" maxlength="3000" placeholder="Tell us what you want designed, the wording to include, preferred colours, and any deadline."></textarea></div>
       <div class="field"><label for="referenceImages">Reference images (optional, up to 6 images / 5 MB each)</label><input id="referenceImages" name="references" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></div>
       <button class="btn" type="submit">Order now via WhatsApp ↗</button>
@@ -275,6 +286,7 @@ const categories = [
   "Other Creative Works"
 ];
 let serviceData = [];
+let selectedServices = [];
 let backendConfig = null;
 let projects = [];
 let portfolioLoadError = false;
@@ -321,16 +333,65 @@ async function loadServices() {
     option.dataset.price = item.displayPrice;
     select.appendChild(option);
   });
-  select.addEventListener("change", () => {
-    document.getElementById("priceDisplay").value =
-      select.selectedOptions[0].dataset.price || "";
+  document.getElementById("addService").addEventListener("click", () =>
+    addServiceToOrder(select.value)
+  );
+  document.getElementById("orderItems").addEventListener("click", event => {
+    const removeButton = event.target.closest("[data-remove-service]");
+    if (!removeButton) return;
+    selectedServices = selectedServices.filter(item => item.name !== removeButton.dataset.removeService);
+    renderOrderItems();
   });
   grid.addEventListener("click", event => {
     const link = event.target.closest("[data-service]");
     if (!link) return;
-    select.value = link.dataset.service;
-    select.dispatchEvent(new Event("change"));
+    addServiceToOrder(link.dataset.service);
   });
+}
+
+function addServiceToOrder(name) {
+  const service = serviceData.find(item => item.name === name);
+  if (!service) return;
+  if (selectedServices.some(item => item.name === service.name)) {
+    setStatus(document.getElementById("orderStatus"), `${service.name} is already in your order.`, "error");
+    return;
+  }
+  selectedServices.push(service);
+  document.getElementById("serviceSelect").value = "";
+  setStatus(document.getElementById("orderStatus"), "");
+  renderOrderItems();
+}
+
+function renderOrderItems() {
+  const list = document.getElementById("orderItems");
+  list.replaceChildren();
+  if (!selectedServices.length) {
+    const empty = document.createElement("p");
+    empty.className = "form-hint";
+    empty.textContent = "No services added yet.";
+    list.appendChild(empty);
+    document.getElementById("priceDisplay").value = "";
+    return;
+  }
+  let total = 0;
+  selectedServices.forEach(service => {
+    total += service.price;
+    const row = document.createElement("div");
+    row.className = "order-item";
+    const label = document.createElement("span");
+    label.textContent = service.name;
+    const price = document.createElement("strong");
+    price.textContent = service.displayPrice;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-item";
+    remove.dataset.removeService = service.name;
+    remove.setAttribute("aria-label", `Remove ${service.name}`);
+    remove.textContent = "Remove";
+    row.append(label, price, remove);
+    list.appendChild(row);
+  });
+  document.getElementById("priceDisplay").value = `₦${total.toLocaleString("en-NG")}`;
 }
 
 function renderFilters() {
@@ -379,8 +440,18 @@ function renderPortfolio() {
     image.src = `${backendConfig.supabaseUrl}/storage/v1/object/public/portfolio/${project.storage_path.split("/").map(encodeURIComponent).join("/")}`;
     image.alt = project.title;
     image.loading = "lazy";
+    image.addEventListener("error", () => {
+      const fallback = document.createElement("span");
+      fallback.className = "portfolio-image-fallback";
+      fallback.textContent = `Image unavailable for ${project.title}. Upload the original completed project image in the admin dashboard.`;
+      image.replaceWith(fallback);
+      imageButton.disabled = true;
+      imageButton.style.cursor = "default";
+    }, { once: true });
     imageButton.appendChild(image);
-    imageButton.addEventListener("click", () => openLightbox(image.src, project.title));
+    imageButton.addEventListener("click", () => {
+      if (image.naturalWidth) openLightbox(image.src, project.title);
+    });
     const copy = document.createElement("div");
     copy.className = "portfolio-copy";
     const title = document.createElement("h3");
@@ -463,15 +534,14 @@ document.getElementById("orderForm").addEventListener("submit", async event => {
   const status = document.getElementById("orderStatus");
   const submit = form.querySelector('button[type="submit"]');
   const data = new FormData(form);
-  const selected = serviceData.find(item => item.name === data.get("service"));
-  if (!selected) {
-    setStatus(status, "Choose a design service before submitting.", "error");
+  if (!selectedServices.length) {
+    setStatus(status, "Add at least one design service before submitting.", "error");
     return;
   }
   const order = {
     name: data.get("name"),
     whatsapp: data.get("whatsapp"),
-    service: selected.name,
+    services: selectedServices.map(item => item.name),
     details: data.get("details")
   };
   const referenceFiles = Array.from(form.elements.references.files);
@@ -494,8 +564,8 @@ document.getElementById("orderForm").addEventListener("submit", async event => {
         "Hello Manuel Graphics, I would like to place a design order.",
         `Name: ${order.name}`,
         `WhatsApp: ${order.whatsapp}`,
-        `Service: ${selected.name}`,
-        `Price: ${selected.displayPrice}`,
+        ...selectedServices.map(item => `Service: ${item.name} — ${item.displayPrice}`),
+        `Combined total: ${document.getElementById("priceDisplay").value}`,
         `Requirements: ${order.details}`,
         referenceFiles.length ? "I have reference images to send in this WhatsApp chat." : "",
         "Please confirm the payment details and next steps."
@@ -558,8 +628,8 @@ document.getElementById("orderForm").addEventListener("submit", async event => {
       `Order reference: ${result.reference}`,
       `Name: ${order.name}`,
       `WhatsApp: ${order.whatsapp}`,
-      `Service: ${result.service}`,
-      `Amount: ${result.displayPrice}`,
+      ...result.items.map(item => `Service: ${item.service} — ${item.displayPrice}`),
+      `Combined total: ${result.displayPrice}`,
       `Requirements: ${order.details}`,
       uploadedReferenceCount ? `Reference images: ${uploadedReferenceCount} uploaded securely to this order.` : "",
       "Status: Awaiting Payment. Please confirm the payment instructions."
@@ -641,11 +711,18 @@ document.getElementById("receiptForm").addEventListener("submit", async event =>
   await loadConfiguration();
   if (backendConfig?.logoUrl) {
     document.querySelectorAll("[data-brand-logo]").forEach(image => {
+      image.addEventListener("load", () => {
+        image.hidden = false;
+        const fallback = image.closest(".hero-mark, .intro-mark")?.querySelector(".brand-fallback, .intro-fallback");
+        if (fallback) fallback.hidden = true;
+      }, { once: true });
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        const fallback = image.closest(".hero-mark, .intro-mark")?.querySelector(".brand-fallback, .intro-fallback");
+        if (fallback) fallback.hidden = false;
+      }, { once: true });
       image.src = backendConfig.logoUrl;
-      image.hidden = false;
     });
-    document.querySelectorAll(".hero-mark .brand-fallback").forEach(mark => { mark.hidden = true; });
-    document.querySelectorAll(".intro-fallback").forEach(mark => { mark.hidden = true; });
   }
   try {
     await loadServices();

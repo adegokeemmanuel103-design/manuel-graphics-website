@@ -3,6 +3,8 @@ const { afterEach, beforeEach, test } = require("node:test");
 const ordersHandler = require("../api/orders");
 const configHandler = require("../api/config");
 const receiptSignHandler = require("../api/receipts/sign");
+const receiptCompleteHandler = require("../api/receipts/complete");
+const adminPortfolioHandler = require("../api/admin/portfolio");
 const adminOrdersHandler = require("../api/admin/orders");
 const { hashToken } = require("../lib/backend");
 
@@ -65,6 +67,37 @@ test("order creation stores server-selected service price and only a token hash"
   assert.notEqual(inserted.access_token_hash, result.accessToken);
 });
 
+test("order creation accepts multiple services and computes the aggregate price on the server", async () => {
+  let inserted;
+  global.fetch = async (url, options) => {
+    assert.match(String(url), /\/rest\/v1\/orders$/);
+    inserted = JSON.parse(options.body);
+    return new Response(null, { status: 201 });
+  };
+
+  const res = responseHarness();
+  await ordersHandler(request("POST", {
+    name: "Ada Design",
+    whatsapp: "09131410628",
+    services: ["Simple Flyer", "Premium Flyer", "YouTube Thumbnail"],
+    price_naira: 1,
+    details: "Three designs for a product campaign."
+  }), res);
+
+  const result = res.json();
+  assert.equal(res.statusCode, 201);
+  assert.deepEqual(inserted.items, [
+    { service: "Simple Flyer", price_naira: 3000 },
+    { service: "Premium Flyer", price_naira: 4500 },
+    { service: "YouTube Thumbnail", price_naira: 3000 }
+  ]);
+  assert.equal(inserted.price_naira, 10500);
+  assert.equal(result.total, 10500);
+  assert.equal(result.displayPrice, "₦10,500");
+  assert.equal(result.items.length, 3);
+  assert.equal(inserted.status, "Awaiting Payment");
+});
+
 test("order creation rejects services outside the published catalogue", async () => {
   global.fetch = async () => { throw new Error("Should not call the database."); };
   const res = responseHarness();
@@ -75,7 +108,44 @@ test("order creation rejects services outside the published catalogue", async ()
     details: "Please create a video."
   }), res);
   assert.equal(res.statusCode, 400);
-  assert.match(res.json().error, /listed design services/);
+  assert.match(res.json().error, /published catalogue/);
+});
+
+test("order creation rejects duplicate service selections", async () => {
+  global.fetch = async () => { throw new Error("Should not call the database."); };
+  const res = responseHarness();
+  await ordersHandler(request("POST", {
+    name: "Ada Design",
+    whatsapp: "09131410628",
+    services: ["Simple Flyer", "Simple Flyer"],
+    details: "A simple flyer with the supplied text."
+  }), res);
+  assert.equal(res.statusCode, 400);
+  assert.match(res.json().error, /different services/);
+});
+
+test("portfolio upload paths are grouped by the real project title", async () => {
+  let storageUrl;
+  global.fetch = async (url) => {
+    if (String(url).includes("/auth/v1/user")) {
+      return new Response(JSON.stringify({ email: "admin@example.test" }), { status: 200 });
+    }
+    storageUrl = String(url);
+    return new Response(JSON.stringify({ signedURL: "/object/upload/sign/portfolio/path", token: "upload-token" }), { status: 200 });
+  };
+
+  const res = responseHarness();
+  await adminPortfolioHandler(request("POST", {
+    action: "upload",
+    title: "Eco Card Advert",
+    name: "original-image.png",
+    contentType: "image/png",
+    size: 1024
+  }, { authorization: "Bearer valid-admin-token" }), res);
+
+  assert.equal(res.statusCode, 200);
+  assert.match(res.json().path, /^projects\/eco-card-advert\/[0-9a-f-]+\.png$/);
+  assert.match(storageUrl, /\/storage\/v1\/object\/upload\/sign\/portfolio\/projects\/eco-card-advert\//);
 });
 
 test("public configuration never exposes the service-role key", async () => {
@@ -143,6 +213,41 @@ test("receipt upload signing creates only private-bucket upload URLs for valid o
   assert.equal(res.statusCode, 200);
   assert.match(storageUrl, /\/storage\/v1\/object\/upload\/sign\/receipts\//);
   assert.equal(res.json().token, "upload-token");
+});
+
+test("one receipt completes the order upload without approving payment", async () => {
+  let update;
+  global.fetch = async (url, options = {}) => {
+    if (String(url).includes("/rest/v1/orders?") && options.method !== "PATCH") {
+      return new Response(JSON.stringify([{
+        reference: "MG-20261222-AB12CD34",
+        access_token_hash: hashToken("a".repeat(64)),
+        status: "Awaiting Payment",
+        receipt_path: null,
+        reference_files: []
+      }]), { status: 200 });
+    }
+    if (String(url).includes("/storage/v1/object/receipts/") && options.method === "HEAD") {
+      return new Response(null, { status: 200 });
+    }
+    if (options.method === "PATCH") {
+      update = JSON.parse(options.body);
+      return new Response(null, { status: 204 });
+    }
+    throw new Error("Unexpected backend request.");
+  };
+
+  const res = responseHarness();
+  await receiptCompleteHandler(request("POST", {
+    reference: "MG-20261222-AB12CD34",
+    accessToken: "a".repeat(64),
+    path: "MG-20261222-AB12CD34/receipt.png"
+  }), res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().status, "Receipt Submitted");
+  assert.equal(update.status, "Receipt Submitted");
+  assert.notEqual(update.status, "Payment Approved");
 });
 
 test("admin status changes require an authenticated allowlisted administrator", async () => {
