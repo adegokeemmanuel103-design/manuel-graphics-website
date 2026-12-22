@@ -51,6 +51,7 @@ textarea{min-height:84px;resize:vertical}
 .project{border:1px solid #e0d8ce;padding:10px}
 .project img{width:100%;height:145px;object-fit:cover;background:#eee}
 .project p{font-size:12px}
+.prepared-uploads{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 .private-note{font-size:11px;line-height:1.7;color:var(--muted)}
 [hidden]{display:none!important}
 @media(max-width:650px){main{padding:27px 5% 55px}.panel{padding:18px}.portfolio-form{grid-template-columns:1fr}.portfolio-form .wide{grid-column:auto}.project-list{grid-template-columns:repeat(2,minmax(0,1fr))}.order-controls select{max-width:none;width:100%}}
@@ -85,6 +86,11 @@ textarea{min-height:84px;resize:vertical}
     <section class="panel">
       <h2>Manage portfolio</h2>
       <p class="private-note">Upload only completed Manuel Graphics work. Portfolio images become public on the website; uploaded payment receipts remain private.</p>
+      <div class="prepared-uploads" aria-label="Prepared project image locations">
+        <button class="btn btn-muted" type="button" data-project-title="Eco Card Advert">Prepare Eco Card Advert upload</button>
+        <button class="btn btn-muted" type="button" data-project-title="BelleFood Advert">Prepare BelleFood Advert upload</button>
+        <button class="btn btn-muted" type="button" data-project-title="Paulo Tutorial Advert">Prepare Paulo Tutorial Advert upload</button>
+      </div>
       <form id="portfolioForm" class="portfolio-form">
         <div class="field"><label for="projectTitle">Project title</label><input id="projectTitle" name="title" required maxlength="100" placeholder="e.g. Eco Card Advert"></div>
         <div class="field"><label for="projectCategory">Category</label><select id="projectCategory" name="category" required>
@@ -153,6 +159,19 @@ async function api(url, options = {}) {
 function imageUrl(path) {
   return `${config.supabaseUrl}/storage/v1/object/public/portfolio/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
+async function loadLogo() {
+  const response = await fetch("/api/config");
+  config = await response.json();
+  const image = document.getElementById("currentLogo");
+  image.hidden = true;
+  if (!config.logoUrl) return;
+  image.addEventListener("load", () => { image.hidden = false; }, { once: true });
+  image.addEventListener("error", () => {
+    image.hidden = true;
+    status(document.getElementById("logoStatus"), "The saved logo image could not be loaded. Upload the official logo again.", "error");
+  }, { once: true });
+  image.src = config.logoUrl;
+}
 function signedUploadUrl(signed) {
   const url = new URL(signed.url, config.supabaseUrl);
   if (signed.token && !url.searchParams.has("token")) url.searchParams.set("token", signed.token);
@@ -179,10 +198,17 @@ async function loadOrders() {
       const article = document.createElement("article");
       article.className = "order";
       const referenceFiles = Array.isArray(order.reference_files) ? order.reference_files : [];
+      const items = Array.isArray(order.items) && order.items.length
+        ? order.items
+        : [{ service: order.service, price_naira: order.price_naira }];
+      const itemList = items.map(item =>
+        `<li>${escapeHtml(item.service)} — ₦${Number(item.price_naira).toLocaleString("en-NG")}</li>`
+      ).join("");
       article.innerHTML = `
         <div class="order-top"><span class="reference">${escapeHtml(order.reference)}</span><span class="badge">${escapeHtml(order.status)}</span></div>
         <p><strong>${escapeHtml(order.customer_name)}</strong> · ${escapeHtml(order.customer_whatsapp)}<br>
-        ${escapeHtml(order.service)} · ₦${Number(order.price_naira).toLocaleString("en-NG")}<br>
+        Selected services:</p><ul>${itemList}</ul>
+        <p><strong>Combined total: ₦${Number(order.price_naira).toLocaleString("en-NG")}</strong><br>
         Submitted ${new Date(order.created_at).toLocaleString()}</p>
         <p>${escapeHtml(order.details)}</p>
         ${order.receipt_path ? `<button type="button" class="btn btn-muted" data-receipt="${escapeHtml(order.reference)}">View private receipt</button>` : "<p>No receipt submitted.</p>"}
@@ -206,11 +232,15 @@ async function loadProjects() {
   projects.forEach(project => {
     const item = document.createElement("article");
     item.className = "project";
+    const title = document.createElement("p");
+    title.textContent = `${project.title} · ${project.category}`;
     const image = document.createElement("img");
     image.src = imageUrl(project.storage_path);
     image.alt = project.title;
-    const title = document.createElement("p");
-    title.textContent = `${project.title} · ${project.category}`;
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      title.textContent = `${project.title} · ${project.category} · image unavailable`;
+    }, { once: true });
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "btn btn-danger";
@@ -225,17 +255,6 @@ async function loadProjects() {
         await loadProjects();
       } catch (error) {
         status(document.getElementById("portfolioStatus"), error.message, "error");
-      }
-      async function loadLogo() {
-        const response = await fetch("/api/config");
-        config = await response.json();
-        const image = document.getElementById("currentLogo");
-        if (config.logoUrl) {
-          image.src = config.logoUrl;
-          image.hidden = false;
-        } else {
-          image.hidden = true;
-        }
       }
     });
     item.append(image, title, remove);
@@ -278,6 +297,15 @@ document.getElementById("signOut").addEventListener("click", () => {
   document.getElementById("loginPanel").hidden = false;
 });
 document.getElementById("refreshOrders").addEventListener("click", loadOrders);
+document.querySelectorAll("[data-project-title]").forEach(button => {
+  button.addEventListener("click", () => {
+    const form = document.getElementById("portfolioForm");
+    form.elements.title.value = button.dataset.projectTitle;
+    form.elements.title.focus();
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+    status(document.getElementById("portfolioStatus"), `Ready to upload the original image for ${button.dataset.projectTitle}.`);
+  });
+});
 
 document.getElementById("ordersList").addEventListener("click", async event => {
   const save = event.target.closest("[data-save]");
@@ -334,6 +362,7 @@ document.getElementById("portfolioForm").addEventListener("submit", async event 
       method: "POST",
       body: JSON.stringify({
         action: "upload",
+        title: form.elements.title.value,
         name: file.name,
         contentType: file.type,
         size: file.size

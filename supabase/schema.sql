@@ -5,6 +5,9 @@ create table if not exists public.orders (
   customer_whatsapp text not null,
   service text not null,
   price_naira integer not null check (price_naira > 0),
+  items jsonb not null
+    constraint orders_items_nonempty_array
+    check (jsonb_typeof(items) = 'array' and jsonb_array_length(items) > 0),
   details text not null,
   status text not null default 'Awaiting Payment'
     check (status in (
