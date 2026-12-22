@@ -68,7 +68,7 @@ nav a:hover,.text-link:hover{color:var(--red)}
 .portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1180px;margin:auto}
 .portfolio-card{background:#fff;border:1px solid #e1d9cf}
 .portfolio-image-button{display:block;width:100%;padding:0;border:0;background:#e7ded1;cursor:zoom-in}
-.portfolio-card img{display:block;width:100%;height:265px;object-fit:cover}
+.portfolio-card img{display:block;width:100%;height:265px;object-fit:contain;background:#e7ded1}
 .portfolio-copy{padding:15px 17px}
 .portfolio-copy h3{font-family:"Playfair Display",serif;font-size:20px;font-weight:500}
 .portfolio-copy p{font-size:10px;color:#706b64;margin-top:6px}
@@ -134,7 +134,7 @@ footer strong{color:white}
 <div class="topbar">Independent Creative Studio · Nigeria · WhatsApp +234 913 141 0628</div>
 <header>
   <a class="brand" href="#home" aria-label="Manuel Graphics home">
-    <img data-brand-logo hidden alt="Manuel Graphics official MG logo">
+    <img data-brand-logo src="/assets/images/official-mg-logo.png" alt="Manuel Graphics official MG logo" decoding="async">
     <span class="brand-name">MANUEL<span>.</span>GRAPHICS</span>
   </a>
   <nav aria-label="Main navigation">
@@ -156,7 +156,7 @@ footer strong{color:white}
       </div>
     </div>
       <div class="hero-mark">
-        <img data-brand-logo hidden alt="Manuel Graphics official MG logo" decoding="async">
+        <img data-brand-logo src="/assets/images/official-mg-logo.png" alt="Manuel Graphics official MG logo" decoding="async">
       <span class="brand-fallback" aria-hidden="true">MG</span>
     </div>
   </div>
@@ -171,7 +171,7 @@ footer strong{color:white}
       <a class="btn btn-dark intro-cta" href="#order">Need a design? Let's get started.</a>
     </div>
     <div class="intro-mark" style="min-height:250px;background:#e7ded1;display:flex;align-items:center;justify-content:center">
-      <img data-brand-logo hidden alt="Manuel Graphics official logo" decoding="async" style="width:min(72%,260px);max-height:230px;object-fit:contain">
+      <img data-brand-logo src="/assets/images/official-mg-logo.png" alt="Manuel Graphics official logo" decoding="async" style="width:min(72%,260px);max-height:230px;object-fit:contain">
       <strong class="intro-fallback">MANUEL<br>GRAPHICS</strong>
     </div>
   </div>
@@ -268,7 +268,7 @@ footer strong{color:white}
 
 <footer>
   <a class="brand" href="#home" aria-label="Manuel Graphics home">
-    <img data-brand-logo hidden alt="Manuel Graphics official MG logo">
+    <img data-brand-logo src="/assets/images/official-mg-logo.png" alt="Manuel Graphics official MG logo" decoding="async">
     <span class="brand-name">MANUEL<span>.</span>GRAPHICS</span>
   </a>
   <span>Thoughtful design. Clear communication.</span>
@@ -288,7 +288,24 @@ const categories = [
 let serviceData = [];
 let selectedServices = [];
 let backendConfig = null;
-let projects = [];
+const staticProjects = [
+  {
+    title: "Eco Card Advert",
+    category: "Business Advertisements",
+    static_path: "/assets/images/eco-card-advert.png"
+  },
+  {
+    title: "BelleFood Advert",
+    category: "Business Advertisements",
+    static_path: "/assets/images/bellefood-advert.png"
+  },
+  {
+    title: "Paulo Tutorial Advert",
+    category: "Banners and Social Media Designs",
+    static_path: "/assets/images/paulo-tutorial-advert.webp"
+  }
+];
+let projects = staticProjects.map(project => ({ ...project }));
 let portfolioLoadError = false;
 let activeCategory = "All";
 
@@ -437,7 +454,9 @@ function renderPortfolio() {
     imageButton.className = "portfolio-image-button";
     imageButton.setAttribute("aria-label", `Enlarge ${project.title}`);
     const image = document.createElement("img");
-    image.src = `${backendConfig.supabaseUrl}/storage/v1/object/public/portfolio/${project.storage_path.split("/").map(encodeURIComponent).join("/")}`;
+    image.src = project.static_path
+      ? project.static_path
+      : `${backendConfig.supabaseUrl}/storage/v1/object/public/portfolio/${project.storage_path.split("/").map(encodeURIComponent).join("/")}`;
     image.alt = project.title;
     image.loading = "lazy";
     image.addEventListener("error", () => {
@@ -473,9 +492,18 @@ async function loadPortfolio() {
   try {
     const response = await fetch("/api/portfolio");
     if (!response.ok) throw new Error("Portfolio unavailable.");
-    ({ projects } = await response.json());
+    const { projects: uploadedProjects } = await response.json();
+    if (Array.isArray(uploadedProjects) && uploadedProjects.length) {
+      const uploadedTitles = new Set(uploadedProjects.map(project => project.title));
+      projects = [
+        ...uploadedProjects,
+        ...staticProjects.filter(project => !uploadedTitles.has(project.title))
+      ];
+    } else {
+      projects = staticProjects.map(project => ({ ...project }));
+    }
   } catch {
-    projects = [];
+    projects = staticProjects.map(project => ({ ...project }));
     portfolioLoadError = true;
   }
   renderPortfolio();
@@ -709,21 +737,23 @@ document.getElementById("receiptForm").addEventListener("submit", async event =>
 
 (async () => {
   await loadConfiguration();
-  if (backendConfig?.logoUrl) {
-    document.querySelectorAll("[data-brand-logo]").forEach(image => {
-      image.addEventListener("load", () => {
-        image.hidden = false;
-        const fallback = image.closest(".hero-mark, .intro-mark")?.querySelector(".brand-fallback, .intro-fallback");
-        if (fallback) fallback.hidden = true;
-      }, { once: true });
-      image.addEventListener("error", () => {
-        image.hidden = true;
-        const fallback = image.closest(".hero-mark, .intro-mark")?.querySelector(".brand-fallback, .intro-fallback");
-        if (fallback) fallback.hidden = false;
-      }, { once: true });
+  document.querySelectorAll("[data-brand-logo]").forEach(image => {
+    image.addEventListener("load", () => {
+      image.hidden = false;
+      const fallback = image.closest(".brand, .hero-mark, .intro-mark")?.querySelector(".brand-fallback, .intro-fallback");
+      if (fallback) fallback.hidden = true;
+    }, { once: true });
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      const fallback = image.closest(".brand, .hero-mark, .intro-mark")?.querySelector(".brand-fallback, .intro-fallback");
+      if (fallback) fallback.hidden = false;
+    }, { once: true });
+    if (backendConfig?.logoUrl) {
       image.src = backendConfig.logoUrl;
-    });
-  }
+    } else if (!image.complete || image.naturalWidth === 0) {
+      image.dispatchEvent(new Event("error"));
+    }
+  });
   try {
     await loadServices();
   } catch {
