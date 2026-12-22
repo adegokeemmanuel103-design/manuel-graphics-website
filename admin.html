@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111110">
+<title>Private Admin — Manuel Graphics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#111110;--paper:#f4f0e9;--red:#a52a32;--gold:#b79a64;--muted:#706b64}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--black);font-family:"DM Sans",sans-serif}
+a{color:inherit}
+header{background:var(--black);color:white;padding:18px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between}
+header strong{letter-spacing:1px}
+main{max-width:1120px;margin:0 auto;padding:35px 5% 70px}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+h1{font-size:clamp(34px,5vw,48px);margin:7px 0 12px}
+h2{font-size:29px;margin:0 0 16px}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+.intro{color:var(--muted);font-size:13px;line-height:1.8}
+.panel{background:#fff;padding:24px;margin-top:22px;border:1px solid #e1d9cf}
+.login{max-width:480px}
+.field{margin-bottom:15px}
+label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8d0c4;background:white;font:inherit;font-size:13px}
+textarea{min-height:84px;resize:vertical}
+.btn{border:1px solid var(--red);background:var(--red);color:white;padding:12px 17px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#882129}
+.btn-muted{border-color:#b9afa2;background:transparent;color:var(--black)}
+.btn-danger{border-color:#92232b;background:#92232b}
+.status{font-size:12px;line-height:1.7;min-height:18px}
+.status[data-kind=error]{color:var(--red)}
+.status[data-kind=success]{color:#17643d}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toolbar select{max-width:230px}
+.orders{display:grid;gap:14px;margin-top:18px}
+.order{border:1px solid #e0d8ce;padding:18px;background:#fff}
+.order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.reference{font-weight:700;letter-spacing:.5px}
+.badge{font-size:10px;background:#efe8dd;padding:6px 9px}
+.order p{font-size:12px;line-height:1.8;color:#504b44;overflow-wrap:anywhere}
+.order strong{color:var(--black)}
+.order-controls{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin-top:14px}
+.order-controls select{max-width:250px}
+.portfolio-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.portfolio-form .wide{grid-column:1/-1}
+.project-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.project{border:1px solid #e0d8ce;padding:10px}
+.project img{width:100%;height:145px;object-fit:cover;background:#eee}
+.project p{font-size:12px}
+.private-note{font-size:11px;line-height:1.7;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:650px){main{padding:27px 5% 55px}.panel{padding:18px}.portfolio-form{grid-template-columns:1fr}.portfolio-form .wide{grid-column:auto}.project-list{grid-template-columns:repeat(2,minmax(0,1fr))}.order-controls select{max-width:none;width:100%}}
+@media(max-width:390px){.project-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>MANUEL GRAPHICS · PRIVATE ADMIN</strong><a href="/">View website ↗</a></header>
+<main>
+  <div class="eyebrow">Restricted area</div>
+  <h1>Order &amp; portfolio dashboard</h1>
+  <p class="intro">Sign in with the authorised administrator account. Payment receipts are private; approve a payment only after personally confirming the PalmPay transaction.</p>
+
+  <section class="panel login" id="loginPanel">
+    <h2>Administrator sign in</h2>
+    <form id="loginForm">
+      <div class="field"><label for="email">Admin email</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="status" id="loginStatus" role="status"></p>
+    </form>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="toolbar panel">
+      <div><h2 style="margin:0">Customer orders</h2><p class="private-note">Only change a status after verifying the relevant payment or design progress.</p></div>
+      <div><button class="btn btn-muted" id="refreshOrders" type="button">Refresh orders</button> <button class="btn btn-muted" id="signOut" type="button">Sign out</button></div>
+    </div>
+    <p class="status" id="ordersStatus" role="status"></p>
+    <div class="orders" id="ordersList"></div>
+
+    <section class="panel">
+      <h2>Manage portfolio</h2>
+      <p class="private-note">Upload only completed Manuel Graphics work. Portfolio images become public on the website; uploaded payment receipts remain private.</p>
+      <form id="portfolioForm" class="portfolio-form">
+        <div class="field"><label for="projectTitle">Project title</label><input id="projectTitle" name="title" required maxlength="100" placeholder="e.g. Eco Card Advert"></div>
+        <div class="field"><label for="projectCategory">Category</label><select id="projectCategory" name="category" required>
+          <option value="">Choose category</option>
+          <option>Flyer Designs</option><option>Logo Designs</option><option>Business Advertisements</option>
+          <option>Birthday Designs</option><option>Banners and Social Media Designs</option><option>Other Creative Works</option>
+        </select></div>
+        <div class="field wide"><label for="projectImage">Project image (JPG, PNG, WebP; up to 8 MB)</label><input id="projectImage" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required></div>
+        <div class="wide"><button class="btn" type="submit">Add project</button><p class="status" id="portfolioStatus" role="status"></p></div>
+      </form>
+      <div class="project-list" id="projectList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Official Manuel Graphics logo</h2>
+      <p class="private-note">Upload the exact approved logo file. It will be displayed in the website header, hero, about section, and footer.</p>
+      <form id="logoForm">
+        <div class="field"><label for="logoFile">Official logo image (JPG, PNG, WebP; up to 8 MB)</label><input id="logoFile" name="logo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required></div>
+        <button class="btn" type="submit">Publish official logo</button>
+        <p class="status" id="logoStatus" role="status"></p>
+        <img id="currentLogo" alt="Current Manuel Graphics logo" hidden style="display:block;max-width:220px;max-height:160px;object-fit:contain;margin-top:12px">
+      </form>
+    </section>
+  </section>
+</main>
+<script>
+const categories = [
+  "Flyer Designs",
+  "Logo Designs",
+  "Business Advertisements",
+  "Birthday Designs",
+  "Banners and Social Media Designs",
+  "Other Creative Works"
+];
+const orderStatuses = [
+  "Awaiting Payment",
+  "Receipt Submitted",
+  "Payment Verification Pending",
+  "Payment Approved",
+  "Payment Rejected",
+  "Design In Progress",
+  "Completed"
+];
+let accessToken = sessionStorage.getItem("mg-admin-token") || "";
+let config = null;
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+function status(element, message, kind = "") {
+  element.textContent = message;
+  element.dataset.kind = kind;
+}
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      ...(options.body && !(options.body instanceof FormData) ? { "Content-Type": "application/json" } : {}),
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      ...options.headers
+    }
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Request failed.");
+  return result;
+}
+function imageUrl(path) {
+  return `${config.supabaseUrl}/storage/v1/object/public/portfolio/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+function signedUploadUrl(signed) {
+  const url = new URL(signed.url, config.supabaseUrl);
+  if (signed.token && !url.searchParams.has("token")) url.searchParams.set("token", signed.token);
+  return url.toString();
+}
+function whatsappUrl(number, message) {
+  const digits = number.replace(/\D/g, "");
+  const international = digits.startsWith("0") ? `234${digits.slice(1)}` : digits;
+  return `https://wa.me/${international}?text=${encodeURIComponent(message)}`;
+}
+async function loadOrders() {
+  const list = document.getElementById("ordersList");
+  status(document.getElementById("ordersStatus"), "Loading orders…");
+  try {
+    const { orders } = await api("/api/admin/orders");
+    list.replaceChildren();
+    if (!orders.length) {
+      const empty = document.createElement("p");
+      empty.className = "intro";
+      empty.textContent = "No orders have been submitted yet.";
+      list.appendChild(empty);
+    }
+    orders.forEach(order => {
+      const article = document.createElement("article");
+      article.className = "order";
+      const referenceFiles = Array.isArray(order.reference_files) ? order.reference_files : [];
+      article.innerHTML = `
+        <div class="order-top"><span class="reference">${escapeHtml(order.reference)}</span><span class="badge">${escapeHtml(order.status)}</span></div>
+        <p><strong>${escapeHtml(order.customer_name)}</strong> · ${escapeHtml(order.customer_whatsapp)}<br>
+        ${escapeHtml(order.service)} · ₦${Number(order.price_naira).toLocaleString("en-NG")}<br>
+        Submitted ${new Date(order.created_at).toLocaleString()}</p>
+        <p>${escapeHtml(order.details)}</p>
+        ${order.receipt_path ? `<button type="button" class="btn btn-muted" data-receipt="${escapeHtml(order.reference)}">View private receipt</button>` : "<p>No receipt submitted.</p>"}
+        ${referenceFiles.map((path, index) => `<button type="button" class="btn btn-muted" data-receipt="${escapeHtml(order.reference)}" data-path="${escapeHtml(path)}">View reference ${index + 1}</button>`).join(" ")}
+        <div class="order-controls">
+          <div><label>Update order status</label><select data-status-for="${escapeHtml(order.reference)}">${orderStatuses.map(value => `<option ${value === order.status ? "selected" : ""}>${escapeHtml(value)}</option>`).join("")}</select></div>
+          <button type="button" class="btn" data-save="${escapeHtml(order.reference)}">Save status</button>
+          <a class="btn btn-muted" target="_blank" rel="noopener" href="${whatsappUrl(order.customer_whatsapp, `Hello ${order.customer_name}, update for order ${order.reference}: ${order.status === "Payment Approved" ? "your payment is approved. We will begin the design process shortly." : "please contact Manuel Graphics regarding your order."}`)}">Prepare WhatsApp update ↗</a>
+        </div>`;
+      list.appendChild(article);
+    });
+    status(document.getElementById("ordersStatus"), `${orders.length} order${orders.length === 1 ? "" : "s"} loaded.`);
+  } catch (error) {
+    status(document.getElementById("ordersStatus"), error.message, "error");
+  }
+}
+async function loadProjects() {
+  const { projects } = await api("/api/portfolio");
+  const list = document.getElementById("projectList");
+  list.replaceChildren();
+  projects.forEach(project => {
+    const item = document.createElement("article");
+    item.className = "project";
+    const image = document.createElement("img");
+    image.src = imageUrl(project.storage_path);
+    image.alt = project.title;
+    const title = document.createElement("p");
+    title.textContent = `${project.title} · ${project.category}`;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-danger";
+    remove.textContent = "Remove project";
+    remove.addEventListener("click", async () => {
+      if (!confirm(`Remove "${project.title}" from the public portfolio?`)) return;
+      try {
+        await api("/api/admin/portfolio", {
+          method: "DELETE",
+          body: JSON.stringify({ id: project.id })
+        });
+        await loadProjects();
+      } catch (error) {
+        status(document.getElementById("portfolioStatus"), error.message, "error");
+      }
+      async function loadLogo() {
+        const response = await fetch("/api/config");
+        config = await response.json();
+        const image = document.getElementById("currentLogo");
+        if (config.logoUrl) {
+          image.src = config.logoUrl;
+          image.hidden = false;
+        } else {
+          image.hidden = true;
+        }
+      }
+    });
+    item.append(image, title, remove);
+    list.appendChild(item);
+  });
+  if (!projects.length) list.textContent = "No projects have been added.";
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  status(document.getElementById("loginStatus"), "Signing in…");
+  try {
+    const result = await api("/api/admin/login", {
+      method: "POST",
+      body: JSON.stringify({ email: form.email.value, password: form.password.value })
+    });
+    accessToken = result.accessToken;
+    sessionStorage.setItem("mg-admin-token", accessToken);
+    await loadLogo();
+    form.reset();
+    showDashboard();
+  } catch (error) {
+    status(document.getElementById("loginStatus"), error.message, "error");
+  }
+});
+
+function showDashboard() {
+  document.getElementById("loginPanel").hidden = true;
+  document.getElementById("dashboard").hidden = false;
+  loadOrders();
+  loadProjects().catch(error => status(document.getElementById("portfolioStatus"), error.message, "error"));
+  loadLogo().catch(error => status(document.getElementById("logoStatus"), error.message, "error"));
+}
+
+document.getElementById("signOut").addEventListener("click", () => {
+  accessToken = "";
+  sessionStorage.removeItem("mg-admin-token");
+  document.getElementById("dashboard").hidden = true;
+  document.getElementById("loginPanel").hidden = false;
+});
+document.getElementById("refreshOrders").addEventListener("click", loadOrders);
+
+document.getElementById("ordersList").addEventListener("click", async event => {
+  const save = event.target.closest("[data-save]");
+  const receipt = event.target.closest("[data-receipt]");
+  if (save) {
+    const reference = save.dataset.save;
+    const select = document.querySelector(`[data-status-for="${CSS.escape(reference)}"]`);
+    save.disabled = true;
+    try {
+      const result = await api("/api/admin/orders", {
+        method: "PATCH",
+        body: JSON.stringify({ reference, status: select.value })
+      });
+      await loadOrders();
+      const message = result.status === "Payment Approved"
+        ? "Payment approved. Use the prepared WhatsApp update on the order card to notify the customer."
+        : "Order status saved. Use the prepared WhatsApp update on the order card to notify the customer.";
+      status(document.getElementById("ordersStatus"), message, "success");
+    } catch (error) {
+      status(document.getElementById("ordersStatus"), error.message, "error");
+    } finally {
+      save.disabled = false;
+    }
+  }
+  if (receipt) {
+    try {
+      const result = await api("/api/admin/receipt", {
+        method: "POST",
+        body: JSON.stringify({
+          reference: receipt.dataset.receipt,
+          path: receipt.dataset.path || null
+        })
+      });
+      window.open(result.url, "_blank", "noopener");
+    } catch (error) {
+      status(document.getElementById("ordersStatus"), error.message, "error");
+    }
+  }
+});
+
+document.getElementById("portfolioForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const statusEl = document.getElementById("portfolioStatus");
+  const file = form.elements.image.files[0];
+  if (!file || file.size > 8 * 1024 * 1024 ||
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    status(statusEl, "Choose a JPG, PNG, or WebP image no larger than 8 MB.", "error");
+    return;
+  }
+  status(statusEl, "Uploading project image…");
+  try {
+    const signed = await api("/api/admin/portfolio", {
+      method: "POST",
+      body: JSON.stringify({
+        action: "upload",
+        name: file.name,
+        contentType: file.type,
+        size: file.size
+      })
+    });
+    const upload = await fetch(signedUploadUrl(signed), {
+      method: "PUT",
+      headers: {
+        apikey: config.supabaseAnonKey,
+        Authorization: `Bearer ${config.supabaseAnonKey}`,
+        "Content-Type": file.type,
+        "x-upsert": "false"
+      },
+      body: file
+    });
+    if (!upload.ok) throw new Error("Project image upload did not complete.");
+    await api("/api/admin/portfolio", {
+      method: "POST",
+      body: JSON.stringify({
+        title: form.elements.title.value,
+        category: form.elements.category.value,
+        path: signed.path
+      })
+    });
+    form.reset();
+    status(statusEl, "Project added to the public portfolio.", "success");
+    await loadProjects();
+  } catch (error) {
+    status(statusEl, error.message, "error");
+  }
+});
+
+document.getElementById("logoForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const statusEl = document.getElementById("logoStatus");
+  const file = form.elements.logo.files[0];
+  if (!file || file.size > 8 * 1024 * 1024 ||
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    status(statusEl, "Choose a JPG, PNG, or WebP logo no larger than 8 MB.", "error");
+    return;
+  }
+  status(statusEl, "Uploading official logo…");
+  try {
+    const signed = await api("/api/admin/portfolio", {
+      method: "POST",
+      body: JSON.stringify({
+        action: "upload-logo",
+        name: file.name,
+        contentType: file.type,
+        size: file.size
+      })
+    });
+    const upload = await fetch(signedUploadUrl(signed), {
+      method: "PUT",
+      headers: {
+        apikey: config.supabaseAnonKey,
+        Authorization: `Bearer ${config.supabaseAnonKey}`,
+        "Content-Type": file.type,
+        "x-upsert": "false"
+      },
+      body: file
+    });
+    if (!upload.ok) throw new Error("Logo upload did not complete.");
+    await api("/api/admin/portfolio", {
+      method: "POST",
+      body: JSON.stringify({ action: "set-logo", path: signed.path })
+    });
+    await loadLogo();
+    form.reset();
+    status(statusEl, "Official logo published in the website header, hero, about section, and footer.", "success");
+  } catch (error) {
+    status(statusEl, error.message, "error");
+  }
+});
+
+(async () => {
+  try {
+    const response = await fetch("/api/config");
+    config = await response.json();
+    if (!config.configured) {
+      document.getElementById("loginForm").insertAdjacentHTML("beforeend", '<p class="status" data-kind="error">Backend is not configured. Add the required Vercel environment variables and apply supabase/schema.sql before admin sign-in.</p>');
+      return;
+    }
+    if (accessToken) showDashboard();
+  } catch {
+    status(document.getElementById("loginStatus"), "The admin service is not reachable.", "error");
+  }
+})();
+</script>
+</body>
+</html>

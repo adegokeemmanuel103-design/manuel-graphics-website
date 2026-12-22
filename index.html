@@ -1,148 +1,169 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
-<title>Manuel Graphics — Design With Purpose</title>
-<meta name="description" content="Manuel Graphics creates distinctive logos, flyers, business cards and professional graphic designs.">
+<meta name="theme-color" content="#111110">
+<title>Manuel Graphics — Creative Designs That Stand Out</title>
+<meta name="description" content="Professional flyers, logos, business advertisements and event graphics by Manuel Graphics. Order directly on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --black:#111110;
-  --paper:#f4f0e9;
-  --red:#a52a32;
-  --gold:#b79a64;
-  --muted:#aaa49a;
-}
+:root{--black:#111110;--paper:#f4f0e9;--red:#a52a32;--gold:#b79a64;--muted:#aaa49a;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--black)}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--black)}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
-.topbar{background:var(--black);color:white;padding:13px 6%;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-header{background:var(--paper);padding:22px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd5ca}
-.logo{font-weight:700;font-size:20px;letter-spacing:-1px}
-.logo span{color:var(--red)}
-nav{display:flex;gap:25px;align-items:center;font-size:12px;font-weight:600}
-nav a:hover{color:var(--red)}
-.nav-order{background:var(--black);color:white;padding:12px 18px}
-.hero{background:var(--black);color:white;padding:85px 8% 90px;position:relative;overflow:hidden}
-.hero:after{content:"MG";position:absolute;right:-15px;top:5px;font-family:Georgia;font-size:260px;color:#ffffff08;font-weight:bold;pointer-events:none}
-.eyebrow{color:#c6a875;text-transform:uppercase;letter-spacing:4px;font-size:10px;margin-bottom:28px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,94px);line-height:1.04;max-width:850px;font-weight:500;position:relative;z-index:1}
+button,a{touch-action:manipulation}
+.topbar{background:var(--black);color:white;padding:11px 6%;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+header{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd5ca}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;letter-spacing:.5px}
+.brand img{width:48px;height:48px;object-fit:contain;background:#090909;border-radius:50%}
+.brand-name span{color:var(--red)}
+nav{display:flex;gap:23px;align-items:center;font-size:12px;font-weight:600}
+nav a:hover,.text-link:hover{color:var(--red)}
+.nav-order{background:var(--black);color:white;padding:12px 17px}
+.hero{background:var(--black);color:white;padding:76px 8% 82px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 86% 28%,#b79a6418,transparent 42%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center;max-width:1180px;margin:auto}
+.eyebrow,.kicker{color:#c6a875;text-transform:uppercase;letter-spacing:3px;font-size:10px;margin-bottom:20px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(44px,7vw,78px);line-height:1.08;max-width:760px;font-weight:500}
 .hero h1 em{color:#c5a36b;font-weight:500}
-.hero-desc{color:#c1bcb4;max-width:440px;font-size:14px;line-height:1.9;margin-top:28px}
-.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.btn{display:inline-block;padding:15px 23px;background:var(--red);color:white;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--red);cursor:pointer}
-.btn-outline{background:transparent;border-color:#777;color:white}
-.section{padding:85px 8%}
+.hero-desc{color:#c1bcb4;max-width:535px;font-size:14px;line-height:1.9;margin-top:24px}
+.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;background:var(--red);color:white;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;border:1px solid var(--red);cursor:pointer;min-height:46px}
+.btn:hover{background:#882129;border-color:#882129}
+.btn-outline{background:transparent;border-color:#777}
+.btn-dark{background:var(--black);border-color:var(--black)}
+.hero-mark{display:flex;justify-content:center;align-items:center;min-height:260px}
+.hero-mark img{width:min(100%,290px);max-height:290px;object-fit:contain}
+.hero-mark .brand-fallback{font-family:"Playfair Display",serif;font-weight:700;font-size:112px;color:var(--red);letter-spacing:-14px}
+.intro-fallback{font-family:"Playfair Display",serif;font-size:30px;line-height:1.2;letter-spacing:2px;text-align:center;color:var(--red)}
+.section{padding:76px 8%}
 .section-dark{background:var(--black);color:white}
-.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:42px}
-.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:13px}
-h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);font-weight:500;line-height:1.15}
-.section-head p{max-width:320px;font-size:12px;line-height:1.8;color:#777}
+.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin:0 auto 34px;max-width:1180px}
+.section-head h2,.contact-grid h2{font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,52px);font-weight:500;line-height:1.15}
+.section-head p{max-width:340px;font-size:12px;line-height:1.8;color:#777}
 .section-dark .section-head p{color:#aaa}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.intro-copy{font-family:'Playfair Display',serif;font-size:30px;line-height:1.5}
+.kicker{color:var(--red);margin-bottom:12px}
+.section-dark .kicker{color:#c6a875}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;max-width:1180px;margin:auto}
+.intro-copy{font-family:"Playfair Display",serif;font-size:clamp(24px,3vw,31px);line-height:1.5}
 .intro-copy em{color:var(--red)}
-.intro-note{font-size:13px;line-height:2;color:#706b64;margin-top:20px}
-.intro-mark{min-height:290px;background:#e7ded1;display:flex;align-items:center;justify-content:center;position:relative}
-.intro-mark strong{font-family:Georgia;font-size:125px;color:var(--red);letter-spacing:-12px}
-.intro-mark small{position:absolute;bottom:22px;right:22px;font-size:9px;letter-spacing:3px}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#393735;border:1px solid #393735}
-.service{background:#171716;padding:24px 20px;min-height:155px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
-.service:hover{background:#25211e}
-.service-number{color:var(--gold);font-size:10px}
-.service h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;margin:18px 0}
+.intro-note{font-size:13px;line-height:2;color:#706b64;margin-top:18px}
+.intro-cta{margin-top:22px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#393735;border:1px solid #393735;max-width:1180px;margin:auto}
+.service{background:#171716;padding:23px 20px;min-height:148px;display:flex;flex-direction:column;justify-content:space-between}
+.service-number{color:var(--gold);font-size:10px;letter-spacing:1px}
+.service h3{font-family:"Playfair Display",serif;font-size:19px;font-weight:500;margin:16px 0}
 .service-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d0c8bb}
 .service-bottom strong{color:white;font-size:15px}
 .order-link{color:#d1ad72;font-size:10px;text-transform:uppercase;letter-spacing:1px}
-.price-note{font-size:11px;color:#aaa;margin-top:18px;line-height:1.8}
-.portfolio-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.portfolio-item{min-height:260px;background:#d9cbb8;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;position:relative;overflow:hidden}
-.portfolio-item:nth-child(2){background:#a52a32;color:white}
-.portfolio-item:nth-child(3){background:#202020;color:white}
-.portfolio-item:nth-child(4){background:#dfd5c5}
-.portfolio-item h3{font-family:'Playfair Display',serif;font-size:35px;font-weight:500}
-.portfolio-item p{font-size:9px;letter-spacing:3px;margin-top:12px;text-transform:uppercase}
-.portfolio-item .sample{font-size:75px;font-family:Georgia}
-.portfolio-grid .portfolio-item:first-child{grid-row:span 2;min-height:540px}
-.portfolio-label{position:absolute;bottom:17px;left:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.order-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.order-info p{color:#bbb;font-size:13px;line-height:2;margin-top:20px;max-width:390px}
-.payment{border:1px solid #49443e;padding:22px;margin-top:25px}
-.payment strong{display:block;font-family:'Playfair Display',serif;font-size:22px;margin:12px 0}
-.payment small{color:#b8aea0;line-height:1.8}
-form{background:#f9f6f0;color:#171716;padding:30px}
-form h3{font-family:'Playfair Display',serif;font-size:27px;margin-bottom:20px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #d8d0c4;background:transparent;color:#171716;outline:none;font-size:13px}
-.field textarea{min-height:90px;resize:vertical}
-.field select option{background:white;color:black}
+.price-note{font-size:11px;color:#aaa;margin:16px auto 0;line-height:1.8;max-width:1180px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 auto 22px;max-width:1180px}
+.filter{border:1px solid #d5ccc0;background:transparent;padding:9px 13px;font-size:10px;cursor:pointer}
+.filter[aria-pressed=true]{background:var(--black);border-color:var(--black);color:white}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1180px;margin:auto}
+.portfolio-card{background:#fff;border:1px solid #e1d9cf}
+.portfolio-image-button{display:block;width:100%;padding:0;border:0;background:#e7ded1;cursor:zoom-in}
+.portfolio-card img{display:block;width:100%;height:265px;object-fit:cover}
+.portfolio-copy{padding:15px 17px}
+.portfolio-copy h3{font-family:"Playfair Display",serif;font-size:20px;font-weight:500}
+.portfolio-copy p{font-size:10px;color:#706b64;margin-top:6px}
+.portfolio-empty{grid-column:1/-1;border:1px dashed #c7bcae;padding:30px;text-align:center;font-size:13px;line-height:1.8;color:#706b64}
+.cta-band{background:#e8dfd3;padding:34px 8%;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.cta-band h2{font-family:"Playfair Display",serif;font-size:clamp(25px,4vw,36px);font-weight:500}
+.order-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;max-width:1180px;margin:auto;align-items:start}
+.order-info>p{color:#bbb;font-size:13px;line-height:1.9;margin-top:18px;max-width:420px}
+.payment{border:1px solid #49443e;padding:21px;margin-top:24px}
+.payment h3{font-family:"Playfair Display",serif;font-size:20px;font-weight:500;margin:11px 0}
+.payment-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #393735;font-size:12px;color:#ccc}
+.payment-row strong{color:white;font-weight:600}
+.copy-btn{border:1px solid #6b6258;background:transparent;color:#e5d6bd;padding:7px 9px;font-size:10px;cursor:pointer}
+.payment-note{font-size:11px;line-height:1.8;color:#b8aea0;margin-top:13px}
+form{background:#f9f6f0;color:#171716;padding:26px}
+form h3{font-family:"Playfair Display",serif;font-size:26px;margin-bottom:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d8d0c4;background:transparent;color:#171716;outline:none;font-size:13px}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
+.field input[readonly]{background:#eee8df}
+.field input[type=file]{padding:10px;background:white}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 form .btn{width:100%}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
-.contact-grid p{font-size:13px;line-height:2;color:#777;margin-top:18px}
-.contact-link{display:inline-block;margin-top:25px;color:var(--red);font-size:12px;border-bottom:1px solid var(--red);padding-bottom:7px}
-footer{background:#0b0b0a;color:white;padding:35px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;color:#aaa}
+.form-status,.receipt-status{font-size:12px;line-height:1.7;margin-top:12px;min-height:18px}
+.form-status[data-kind=error],.receipt-status[data-kind=error]{color:#a52a32}
+.form-status[data-kind=success],.receipt-status[data-kind=success]{color:#17643d}
+.form-hint{font-size:10px;line-height:1.7;color:#777;margin-top:10px}
+.receipt-panel{max-width:1180px;margin:28px auto 0;padding:24px;border:1px solid #49443e}
+.receipt-panel h3{font-family:"Playfair Display",serif;font-size:22px;font-weight:500}
+.receipt-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;margin-top:16px}
+.receipt-panel .field{margin:0}
+.receipt-panel .field input{color:white;border-color:#49443e}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1180px;margin:auto}
+.contact-grid p{font-size:13px;line-height:2;color:#777;margin-top:16px}
+.contact-list{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.contact-link{display:inline-block;margin-top:12px;color:var(--red);font-size:12px;border-bottom:1px solid var(--red);padding-bottom:6px}
+.social-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px;font-size:12px}
+footer{background:#0b0b0a;color:#aaa;padding:28px 8%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:11px}
+footer .brand{color:#fff;font-size:14px}
+footer .brand img{width:36px;height:36px}
 footer strong{color:white}
-@media(max-width:700px){
- header{padding:18px 5%;flex-wrap:wrap;gap:17px}
- nav{width:100%;gap:17px;overflow-x:auto;padding-bottom:5px}
- nav a{white-space:nowrap}
- .hero{padding:72px 7%}
- .hero:after{font-size:170px;top:40px}
- .section{padding:65px 7%}
- .section-head{display:block}
- .section-head p{margin-top:15px}
- .intro-grid,.order-layout,.contact-grid{grid-template-columns:1fr;gap:30px}
- .service-grid{grid-template-columns:repeat(2,1fr)}
- .portfolio-grid{grid-template-columns:1fr}
- .portfolio-grid .portfolio-item:first-child{grid-row:auto;min-height:300px}
- .portfolio-item{min-height:230px}
-}
-@media(max-width:390px){.service-grid{grid-template-columns:1fr}}
+#lightbox{position:fixed;inset:0;background:#000e;z-index:10;display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox[open]{display:flex}
+#lightbox img{max-width:min(100%,1100px);max-height:88vh;object-fit:contain}
+#lightbox button{position:absolute;top:18px;right:22px;background:#fff;border:0;padding:10px 15px;cursor:pointer}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr .45fr;gap:20px}.hero-mark img{max-height:220px}.section{padding:64px 7%}.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.receipt-grid{grid-template-columns:1fr 1fr}.service-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){header{padding:12px 5%;flex-wrap:wrap;gap:12px}.brand{font-size:14px}.brand img{width:39px;height:39px}nav{width:100%;gap:16px;overflow-x:auto;padding:3px 0 5px}nav a{white-space:nowrap}.nav-order{padding:9px 12px}.hero{padding:58px 7% 60px}.hero-inner{display:flex;flex-direction:column-reverse;align-items:flex-start}.hero-mark{min-height:0;justify-content:flex-start}.hero-mark img{width:90px;height:90px}.hero-mark .brand-fallback{font-size:63px}.hero h1{font-size:clamp(43px,12vw,62px)}.section-head{display:block}.section-head p{margin-top:13px}.intro-grid,.order-layout,.contact-grid{grid-template-columns:1fr;gap:28px}.intro-mark{min-height:220px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-grid{grid-template-columns:1fr}.portfolio-card img{height:auto;max-height:420px;object-fit:contain}.cta-band{padding:28px 7%;align-items:flex-start;flex-direction:column}.form-row{grid-template-columns:1fr;gap:0}.receipt-grid{grid-template-columns:1fr}.receipt-panel{padding:18px}.section{padding:58px 6%}footer{padding:25px 6%}}
+@media(max-width:390px){.service-grid{grid-template-columns:1fr}.topbar{font-size:9px}.hero-actions .btn{width:100%}}
 </style>
 </head>
 <body>
-
-<div class="topbar">Independent Creative Studio · Nigeria</div>
-
+<div class="topbar">Independent Creative Studio · Nigeria · WhatsApp +234 913 141 0628</div>
 <header>
-  <a class="logo" href="#home">MANUEL<span>.</span>GRAPHICS</a>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#portfolio">Work</a>
-    <a href="#contact">Contact</a>
-    <a href="#order" class="nav-order">Order Now ↗</a>
+  <a class="brand" href="#home" aria-label="Manuel Graphics home">
+    <img data-brand-logo hidden alt="Manuel Graphics official MG logo">
+    <span class="brand-name">MANUEL<span>.</span>GRAPHICS</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Work</a>
+    <a href="#contact">Contact</a><a href="#order" class="nav-order">Order Now ↗</a>
   </nav>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="eyebrow">Visual identity · Graphic design</div>
-  <h1>Good design<br>makes a <em>lasting</em><br>impression.</h1>
-  <p class="hero-desc">We turn ideas into thoughtful visual designs. From business identities to promotional materials, every detail matters.</p>
-  <div class="hero-actions">
-    <a href="#portfolio" class="btn">Explore our work ↗</a>
-    <a href="#services" class="btn btn-outline">Our services</a>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Visual identity · Graphic design</div>
+      <h1>Creative Designs That Make Your Brand <em>Stand Out.</em></h1>
+      <p class="hero-desc">From professional flyers and logos to business advertisements and event graphics, Manuel Graphics brings your ideas to life with creativity and attention to detail.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn">Explore our work ↗</a>
+        <a href="https://wa.me/2349131410628?text=Hello%20Manuel%20Graphics%2C%20I%27d%20like%20to%20discuss%20a%20design." class="btn btn-outline" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <div class="hero-mark">
+      <img data-brand-logo hidden alt="Manuel Graphics official MG logo">
+      <span class="brand-fallback" aria-hidden="true">MG</span>
+    </div>
   </div>
 </section>
 
 <section class="section" id="about">
   <div class="intro-grid">
     <div>
-      <div class="kicker">01 / A little about us</div>
+      <div class="kicker">01 / About Manuel Graphics</div>
       <div class="intro-copy">Design is more than decoration. It is how a business <em>introduces itself</em> to the world.</div>
       <p class="intro-note">Manuel Graphics is a creative design business focused on helping individuals, brands and organisations communicate through purposeful visual design. We value clear communication, creativity and professional delivery.</p>
+      <a class="btn btn-dark intro-cta" href="#order">Need a design? Let's get started.</a>
     </div>
-    <div class="intro-mark">
-      <strong>MG</strong>
-      <small>MANUEL GRAPHICS · EST. DESIGN</small>
+    <div class="intro-mark" style="min-height:250px;background:#e7ded1;display:flex;align-items:center;justify-content:center">
+      <img data-brand-logo hidden alt="Manuel Graphics official logo" style="width:min(72%,260px);max-height:230px;object-fit:contain">
+      <strong class="intro-fallback">MANUEL<br>GRAPHICS</strong>
     </div>
   </div>
 </section>
@@ -150,46 +171,68 @@ footer strong{color:white}
 <section class="section section-dark" id="services">
   <div class="section-head">
     <div><div class="kicker">02 / What we do</div><h2>Services &amp; pricing.</h2></div>
-    <p>Clear starting prices for quality creative work. Select a service to begin your order.</p>
+    <p>Clear starting prices for quality creative work. Choose a service and tell us what you have in mind.</p>
   </div>
   <div class="service-grid" id="serviceGrid"></div>
-  <p class="price-note">Prices are in Nigerian Naira (₦). Company profile pricing starts at ₦11,000. Complex or custom projects may require a separate quotation.</p>
+  <p class="price-note">Prices are in Nigerian Naira (₦). Company profile pricing starts at ₦11,000. Customers pay before design work begins; we verify every transfer manually.</p>
 </section>
 
 <section class="section" id="portfolio">
   <div class="section-head">
-    <div><div class="kicker">03 / Selected work</div><h2>Ideas made visible.</h2></div>
-    <p>A glimpse of the creative possibilities. Our portfolio will grow with completed client projects.</p>
+    <div><div class="kicker">03 / Selected work</div><h2>Real work. Thoughtful design.</h2></div>
+    <p>Selected completed projects by Manuel Graphics. Choose a project to view the full-size image.</p>
   </div>
-  <div class="portfolio-grid">
-    <div class="portfolio-item"><div><div class="sample">MG</div><h3>Identity<br>with purpose.</h3><p>Brand direction</p></div><span class="portfolio-label">01 / Identity concept</span></div>
-    <div class="portfolio-item"><div><h3>Make it<br>noticeable.</h3><p>Promotional design</p></div><span class="portfolio-label">02 / Campaign concept</span></div>
-    <div class="portfolio-item"><div><div class="sample">Aa</div><h3>Type &amp; detail.</h3><p>Creative direction</p></div><span class="portfolio-label">03 / Typography concept</span></div>
+  <div class="filters" id="portfolioFilters" aria-label="Filter portfolio"></div>
+  <div class="portfolio-grid" id="portfolioGrid" aria-live="polite">
+    <p class="portfolio-empty">Portfolio projects will appear here when the portfolio is connected. No sample designs are shown as client work.</p>
   </div>
-  <p class="price-note">These are illustrative layout concepts, not photographs of completed client projects.</p>
 </section>
+
+<div class="cta-band">
+  <h2>Need a design? Let's get started.</h2>
+  <a class="btn" href="#order">Order now via WhatsApp ↗</a>
+</div>
 
 <section class="section section-dark" id="order">
   <div class="order-layout">
     <div class="order-info">
       <div class="kicker">04 / Start a project</div>
-      <h2>Let's make<br>something<br>worth seeing.</h2>
-      <p>Tell us what you have in mind. Choose a service, provide your details and submit your request. We'll contact you to confirm the project before payment.</p>
-      <div class="payment">
-        <div class="kicker">Payment option · Manual transfer</div>
-        <strong>PalmPay</strong>
-        <small>Account name: Billsjet (Adegoke)<br>Account number: To be supplied through the approved payment instructions after order confirmation.<br><br>Always verify payment details before transferring. Orders are processed after payment has been verified.</small>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(35px,5vw,52px);font-weight:500;line-height:1.15">Your next idea<br>starts here.</h2>
+      <p>Share your details and requirements. Your order is saved with a unique reference, then WhatsApp opens with a ready-to-send message. We will verify payment before design work begins.</p>
+      <div class="payment" id="payment">
+        <div class="kicker">Payment method · Bank transfer</div>
+        <h3>PalmPay</h3>
+        <div class="payment-row"><span>Account name</span><strong id="accountName">Billsjet (Adegoke)</strong><button class="copy-btn" type="button" data-copy="Billsjet (Adegoke)">Copy name</button></div>
+        <div class="payment-row"><span>Account number</span><strong id="accountNumber">6681740182</strong><button class="copy-btn" type="button" data-copy="6681740182">Copy number</button></div>
+        <p class="payment-note">Pay the exact amount shown for your selected service. Design work begins only after Manuel Graphics personally confirms the transfer in PalmPay. After paying, submit your receipt and order reference below; a receipt does not automatically approve payment.</p>
       </div>
     </div>
     <form id="orderForm">
-      <h3>Project enquiry</h3>
-      <div class="field"><label>Your name</label><input name="name" required placeholder="Enter your name"></div>
-      <div class="field"><label>Email address</label><input name="email" type="email" required placeholder="you@example.com"></div>
-      <div class="field"><label>Choose a service</label><select name="service" id="serviceSelect" required><option value="">Select a service</option></select></div>
-      <div class="field"><label>Price</label><input id="priceDisplay" readonly placeholder="Select a service"></div>
-      <div class="field"><label>Describe your project</label><textarea name="details" required placeholder="Tell us what you want designed..."></textarea></div>
-      <button class="btn" type="submit">Send project enquiry ↗</button>
-      <p style="font-size:10px;line-height:1.7;color:#777;margin-top:12px">Submitting opens your email app with your enquiry. Your order is not confirmed until Manuel Graphics responds.</p>
+      <h3>Place your order</h3>
+      <div class="form-row">
+        <div class="field"><label for="customerName">Full name</label><input id="customerName" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your full name"></div>
+        <div class="field"><label for="customerWhatsapp">WhatsApp number</label><input id="customerWhatsapp" name="whatsapp" required type="tel" autocomplete="tel" placeholder="+234..."></div>
+      </div>
+      <div class="field"><label for="serviceSelect">Choose a design service</label><select name="service" id="serviceSelect" required><option value="">Select a service</option></select></div>
+      <div class="field"><label for="priceDisplay">Price</label><input id="priceDisplay" readonly placeholder="Select a service"></div>
+      <div class="field"><label for="orderDetails">Describe your design requirements</label><textarea id="orderDetails" name="details" required minlength="5" maxlength="3000" placeholder="Tell us what you want designed, the wording to include, preferred colours, and any deadline."></textarea></div>
+      <div class="field"><label for="referenceImages">Reference images (optional, up to 6 images / 5 MB each)</label><input id="referenceImages" name="references" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></div>
+      <button class="btn" type="submit">Order now via WhatsApp ↗</button>
+      <p class="form-hint">Your order reference is provided after the order is safely saved. WhatsApp will open with your order details; tap Send to notify Manuel Graphics.</p>
+      <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="receipt-panel" id="receiptPanel">
+    <h3>Submit a payment receipt</h3>
+    <p class="payment-note">Enter the order reference and access code from your order confirmation, then upload a JPG, JPEG, PNG, or PDF (maximum 5 MB). Receipt submitted — payment verification is pending until Manuel Graphics checks PalmPay.</p>
+    <form id="receiptForm" style="background:transparent;padding:0">
+      <div class="receipt-grid">
+        <div class="field"><label for="receiptReference">Order reference</label><input id="receiptReference" name="reference" required placeholder="MG-YYYYMMDD-XXXXXXXX"></div>
+        <div class="field"><label for="receiptToken">Order access code</label><input id="receiptToken" name="accessToken" required autocomplete="off" placeholder="From your order confirmation"><button id="copyAccessCode" class="copy-btn" type="button" style="margin-top:7px">Copy access code</button></div>
+        <div class="field"><label for="receiptFile">Payment receipt</label><input id="receiptFile" name="receipt" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required></div>
+        <button class="btn" type="submit">Submit receipt</button>
+      </div>
+      <p class="receipt-status" id="receiptStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -198,79 +241,419 @@ footer strong{color:white}
   <div class="contact-grid">
     <div><div class="kicker">05 / Get in touch</div><h2>Every good project starts with a conversation.</h2></div>
     <div>
-      <p>Have a question or a project in mind? Contact Manuel Graphics to discuss your design requirements.</p>
-      <a class="contact-link" href="mailto:manuelgraphics103@gmail.com">manuelgraphics103@gmail.com ↗</a><br>
-      <a class="contact-link" href="https://www.tiktok.com/" target="_blank" rel="noopener">Find us on TikTok ↗</a>
+      <p>Have a question or a project in mind? WhatsApp is our main contact and ordering channel.</p>
+      <div class="contact-list">
+        <a class="contact-link" href="https://wa.me/2349131410628" target="_blank" rel="noopener">WhatsApp · 09131410628 (+2349131410628) ↗</a>
+        <a class="contact-link" href="mailto:manuelgraphics103@gmail.com">manuelgraphics103@gmail.com ↗</a>
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@ManuelGraphics123" target="_blank" rel="noopener">TikTok · @ManuelGraphics123 ↗</a>
+          <a href="https://www.facebook.com/search/top?q=Manuel%20Graphics" target="_blank" rel="noopener">Find Manuel Graphics on Facebook ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <strong>MANUEL GRAPHICS.</strong>
+  <a class="brand" href="#home" aria-label="Manuel Graphics home">
+    <img data-brand-logo hidden alt="Manuel Graphics official MG logo">
+    <span class="brand-name">MANUEL<span>.</span>GRAPHICS</span>
+  </a>
   <span>Thoughtful design. Clear communication.</span>
   <span>© 2026 Manuel Graphics</span>
 </footer>
 
+<dialog id="lightbox" aria-label="Portfolio image preview"><button type="button" id="closeLightbox" aria-label="Close preview">Close ×</button><img alt=""></dialog>
 <script>
-const services = [
- ["Simple Flyer","₦3,000"],
- ["Premium Flyer","₦4,500"],
- ["Flyer Design","₦4,000"],
- ["Logo Design","₦6,000"],
- ["Business Card Design","₦5,000"],
- ["Birthday Design","₦5,000"],
- ["Invitation Card","₦5,000"],
- ["Social Media Banner","₦5,000"],
- ["Event Poster","₦5,000"],
- ["Church/Event Flyer","₦5,000"],
- ["YouTube Thumbnail","₦3,000"],
- ["Company Profile Design","From ₦11,000"]
+const categories = [
+  "Flyer Designs",
+  "Logo Designs",
+  "Business Advertisements",
+  "Birthday Designs",
+  "Banners and Social Media Designs",
+  "Other Creative Works"
 ];
+let serviceData = [];
+let backendConfig = null;
+let projects = [];
+let portfolioLoadError = false;
+let activeCategory = "All";
 
-const grid = document.getElementById("serviceGrid");
-const select = document.getElementById("serviceSelect");
+const esc = value => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+const setStatus = (element, message, kind = "") => {
+  element.textContent = message;
+  element.dataset.kind = kind;
+};
+const signedUploadUrl = signed => {
+  const url = new URL(signed.url, backendConfig.supabaseUrl);
+  if (signed.token && !url.searchParams.has("token")) url.searchParams.set("token", signed.token);
+  return url.toString();
+};
 
-services.forEach((item,index)=>{
- const card=document.createElement("article");
- card.className="service";
- card.innerHTML=`<span class="service-number">SERVICE / ${String(index+1).padStart(2,"0")}</span>
- <h3>${item[0]}</h3>
- <div class="service-bottom"><strong>${item[1]}</strong><a class="order-link" href="#order" data-service="${item[0]}">Order ↗</a></div>`;
- grid.appendChild(card);
- const option=document.createElement("option");
- option.value=item[0];
- option.textContent=item[0]+" — "+item[1];
- option.dataset.price=item[1];
- select.appendChild(option);
+async function loadConfiguration() {
+  try {
+    const response = await fetch("/api/config");
+    backendConfig = await response.json();
+  } catch {
+    backendConfig = { configured: false };
+  }
+}
+
+async function loadServices() {
+  const response = await fetch("/lib/catalog.json");
+  if (!response.ok) throw new Error("Services are temporarily unavailable.");
+  serviceData = await response.json();
+  const grid = document.getElementById("serviceGrid");
+  const select = document.getElementById("serviceSelect");
+  serviceData.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "service";
+    card.innerHTML = `<span class="service-number">SERVICE / ${String(index + 1).padStart(2, "0")}</span>
+      <h3>${esc(item.name)}</h3>
+      <div class="service-bottom"><strong>${esc(item.displayPrice)}</strong><a class="order-link" href="#order" data-service="${esc(item.name)}">Order ↗</a></div>`;
+    grid.appendChild(card);
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = `${item.name} — ${item.displayPrice}`;
+    option.dataset.price = item.displayPrice;
+    select.appendChild(option);
+  });
+  select.addEventListener("change", () => {
+    document.getElementById("priceDisplay").value =
+      select.selectedOptions[0].dataset.price || "";
+  });
+  grid.addEventListener("click", event => {
+    const link = event.target.closest("[data-service]");
+    if (!link) return;
+    select.value = link.dataset.service;
+    select.dispatchEvent(new Event("change"));
+  });
+}
+
+function renderFilters() {
+  const filters = document.getElementById("portfolioFilters");
+  filters.replaceChildren();
+  ["All", ...categories].forEach(category => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "filter";
+    button.textContent = category;
+    button.setAttribute("aria-pressed", String(activeCategory === category));
+    button.addEventListener("click", () => {
+      activeCategory = category;
+      renderFilters();
+      renderPortfolio();
+    });
+    filters.appendChild(button);
+  });
+}
+
+function renderPortfolio() {
+  const grid = document.getElementById("portfolioGrid");
+  const visible = projects.filter(project =>
+    activeCategory === "All" || project.category === activeCategory
+  );
+  grid.replaceChildren();
+  if (!visible.length) {
+    const empty = document.createElement("p");
+    empty.className = "portfolio-empty";
+    empty.textContent = backendConfig?.configured
+      ? portfolioLoadError
+        ? "Portfolio projects could not be loaded. Please refresh the page or contact Manuel Graphics on WhatsApp."
+        : "No completed projects have been added to this category yet."
+      : "Portfolio images will appear here after the private admin is configured and the actual project files are uploaded. No sample designs are shown as client work.";
+    grid.appendChild(empty);
+    return;
+  }
+  visible.forEach(project => {
+    const card = document.createElement("article");
+    card.className = "portfolio-card";
+    const imageButton = document.createElement("button");
+    imageButton.type = "button";
+    imageButton.className = "portfolio-image-button";
+    imageButton.setAttribute("aria-label", `Enlarge ${project.title}`);
+    const image = document.createElement("img");
+    image.src = `${backendConfig.supabaseUrl}/storage/v1/object/public/portfolio/${project.storage_path.split("/").map(encodeURIComponent).join("/")}`;
+    image.alt = project.title;
+    image.loading = "lazy";
+    imageButton.appendChild(image);
+    imageButton.addEventListener("click", () => openLightbox(image.src, project.title));
+    const copy = document.createElement("div");
+    copy.className = "portfolio-copy";
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+    const category = document.createElement("p");
+    category.textContent = project.category;
+    copy.append(title, category);
+    card.append(imageButton, copy);
+    grid.appendChild(card);
+  });
+}
+
+async function loadPortfolio() {
+  renderFilters();
+  if (!backendConfig?.configured) {
+    renderPortfolio();
+    return;
+  }
+  try {
+    const response = await fetch("/api/portfolio");
+    if (!response.ok) throw new Error("Portfolio unavailable.");
+    ({ projects } = await response.json());
+  } catch {
+    projects = [];
+    portfolioLoadError = true;
+  }
+  renderPortfolio();
+}
+
+function openLightbox(src, title) {
+  const lightbox = document.getElementById("lightbox");
+  const image = lightbox.querySelector("img");
+  image.src = src;
+  image.alt = title;
+  lightbox.showModal();
+}
+
+document.getElementById("closeLightbox").addEventListener("click", () =>
+  document.getElementById("lightbox").close()
+);
+document.getElementById("lightbox").addEventListener("click", event => {
+  if (event.target.id === "lightbox") event.currentTarget.close();
 });
 
-select.addEventListener("change",()=>{
- document.getElementById("priceDisplay").value=
- select.selectedOptions[0].dataset.price || "";
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      const original = button.textContent;
+      button.textContent = "Copied";
+      setTimeout(() => { button.textContent = original; }, 1400);
+    } catch {
+      button.textContent = "Copy unavailable";
+    }
+  });
+  document.getElementById("copyAccessCode").addEventListener("click", async () => {
+    const token = document.getElementById("receiptToken").value;
+    const button = document.getElementById("copyAccessCode");
+    if (!token) {
+      setStatus(document.getElementById("receiptStatus"), "Enter the order access code first.", "error");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(token);
+      button.textContent = "Copied";
+      setTimeout(() => { button.textContent = "Copy access code"; }, 1400);
+    } catch {
+      setStatus(document.getElementById("receiptStatus"), "Copy is unavailable in this browser; select and copy the access code manually.", "error");
+    }
+  });
+  document.getElementById("receiptReference").addEventListener("change", event => {
+    const savedToken = sessionStorage.getItem(`mg-order-${event.target.value.trim()}`);
+    if (savedToken) document.getElementById("receiptToken").value = savedToken;
+  });
 });
 
-document.querySelectorAll("[data-service]").forEach(link=>{
- link.addEventListener("click",()=>{
-  select.value=link.dataset.service;
-  select.dispatchEvent(new Event("change"));
- });
+document.getElementById("orderForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const status = document.getElementById("orderStatus");
+  const submit = form.querySelector('button[type="submit"]');
+  const data = new FormData(form);
+  const selected = serviceData.find(item => item.name === data.get("service"));
+  if (!selected) {
+    setStatus(status, "Choose a design service before submitting.", "error");
+    return;
+  }
+  const order = {
+    name: data.get("name"),
+    whatsapp: data.get("whatsapp"),
+    service: selected.name,
+    details: data.get("details")
+  };
+  const referenceFiles = Array.from(form.elements.references.files);
+  if (referenceFiles.length > 6 || referenceFiles.some(file =>
+      file.size > 5 * 1024 * 1024 ||
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type))) {
+    setStatus(status, "You can attach up to six JPG, PNG, or WebP reference images (5 MB each).", "error");
+    return;
+  }
+  const whatsappWindow = backendConfig?.configured
+    ? window.open("about:blank", "_blank")
+    : null;
+  if (whatsappWindow) whatsappWindow.opener = null;
+  submit.disabled = true;
+  submit.textContent = "Saving your order…";
+  setStatus(status, "");
+  try {
+    if (!backendConfig?.configured) {
+      const message = [
+        "Hello Manuel Graphics, I would like to place a design order.",
+        `Name: ${order.name}`,
+        `WhatsApp: ${order.whatsapp}`,
+        `Service: ${selected.name}`,
+        `Price: ${selected.displayPrice}`,
+        `Requirements: ${order.details}`,
+        referenceFiles.length ? "I have reference images to send in this WhatsApp chat." : "",
+        "Please confirm the payment details and next steps."
+      ].filter(Boolean).join("\n");
+      setStatus(status, "Online order storage is not configured. WhatsApp is opening with your details; this request has not been saved on the website.", "error");
+      window.open(`https://wa.me/2349131410628?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+      return;
+    }
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "The order could not be saved.");
+    sessionStorage.setItem(`mg-order-${result.reference}`, result.accessToken);
+    document.getElementById("receiptReference").value = result.reference;
+    document.getElementById("receiptToken").value = result.accessToken;
+    let referenceUploadWarning = "";
+    let uploadedReferenceCount = 0;
+    for (const file of referenceFiles) {
+      try {
+        const signedResponse = await fetch("/api/references/sign", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            reference: result.reference,
+            accessToken: result.accessToken,
+            name: file.name,
+            contentType: file.type,
+            size: file.size
+          })
+        });
+        const signed = await signedResponse.json();
+        if (!signedResponse.ok) throw new Error(signed.error || "Could not prepare reference upload.");
+        const upload = await fetch(signedUploadUrl(signed), {
+          method: "PUT",
+          headers: {
+            apikey: backendConfig.supabaseAnonKey,
+            Authorization: `Bearer ${backendConfig.supabaseAnonKey}`,
+            "Content-Type": file.type,
+            "x-upsert": "false"
+          },
+          body: file
+        });
+        if (!upload.ok) throw new Error("Reference image upload did not complete.");
+        const complete = await fetch("/api/references/complete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reference: result.reference, accessToken: result.accessToken, path: signed.path })
+        });
+        if (!complete.ok) throw new Error("Reference image could not be attached to the order.");
+        uploadedReferenceCount++;
+      } catch {
+        referenceUploadWarning = " One or more reference images could not be uploaded; please send them to us on WhatsApp.";
+      }
+    }
+    const message = [
+      "Hello Manuel Graphics, I have submitted an order on your website.",
+      `Order reference: ${result.reference}`,
+      `Name: ${order.name}`,
+      `WhatsApp: ${order.whatsapp}`,
+      `Service: ${result.service}`,
+      `Amount: ${result.displayPrice}`,
+      `Requirements: ${order.details}`,
+      uploadedReferenceCount ? `Reference images: ${uploadedReferenceCount} uploaded securely to this order.` : "",
+      "Status: Awaiting Payment. Please confirm the payment instructions."
+    ].filter(Boolean).join("\n");
+    setStatus(status, `Order ${result.reference} saved. Status: Awaiting Payment. Your one-time access code is shown in the receipt form below. WhatsApp will open; tap Send to notify Manuel Graphics.${referenceUploadWarning}`, referenceUploadWarning ? "error" : "success");
+    const whatsappUrl = `https://wa.me/2349131410628?text=${encodeURIComponent(message)}`;
+    if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
+    else window.location.href = whatsappUrl;
+  } catch (error) {
+    if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+    setStatus(status, `${error.message} Your order has not been confirmed.`, "error");
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "Order now via WhatsApp ↗";
+  }
 });
 
-document.getElementById("orderForm").addEventListener("submit",event=>{
- event.preventDefault();
- const form=new FormData(event.target);
- const subject=encodeURIComponent("Manuel Graphics Project Enquiry");
- const body=encodeURIComponent(
-  "New project enquiry\n\n"+
-  "Name: "+form.get("name")+"\n"+
-  "Email: "+form.get("email")+"\n"+
-  "Service: "+form.get("service")+"\n"+
-  "Price: "+document.getElementById("priceDisplay").value+"\n"+
-  "Project details: "+form.get("details")
- );
- window.location.href="mailto:manuelgraphics103@gmail.com?subject="+subject+"&body="+body;
+document.getElementById("receiptForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const status = document.getElementById("receiptStatus");
+  const submit = form.querySelector('button[type="submit"]');
+  const reference = form.elements.reference.value.trim();
+  const accessToken = form.elements.accessToken.value.trim();
+  const file = form.elements.receipt.files[0];
+  if (!backendConfig?.configured) {
+    setStatus(status, "Secure receipt storage is not configured yet. Please send your order reference to Manuel Graphics on WhatsApp and wait for private upload to be enabled.", "error");
+    return;
+  }
+  if (!file || file.size > 5 * 1024 * 1024 ||
+      !["image/jpeg", "image/png", "application/pdf"].includes(file.type)) {
+    setStatus(status, "Choose a JPG, JPEG, PNG, or PDF receipt no larger than 5 MB.", "error");
+    return;
+  }
+  submit.disabled = true;
+  setStatus(status, "Uploading receipt securely…");
+  try {
+    const signResponse = await fetch("/api/receipts/sign", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        reference,
+        accessToken,
+        name: file.name,
+        contentType: file.type,
+        size: file.size
+      })
+    });
+    const signed = await signResponse.json();
+    if (!signResponse.ok) throw new Error(signed.error || "Receipt upload could not be prepared.");
+    const upload = await fetch(signedUploadUrl(signed), {
+      method: "PUT",
+      headers: {
+        apikey: backendConfig.supabaseAnonKey,
+        Authorization: `Bearer ${backendConfig.supabaseAnonKey}`,
+        "Content-Type": file.type,
+        "x-upsert": "false"
+      },
+      body: file
+    });
+    if (!upload.ok) throw new Error("The secure upload did not complete. Please try again.");
+    const completeResponse = await fetch("/api/receipts/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reference, accessToken, path: signed.path })
+    });
+    const result = await completeResponse.json();
+    if (!completeResponse.ok) throw new Error(result.error || "Receipt submission could not be recorded.");
+    setStatus(status, `Receipt submitted for ${reference}. Payment Verification Pending: Manuel Graphics will check the PalmPay transaction before approving payment.`, "success");
+    form.elements.receipt.value = "";
+  } catch (error) {
+    setStatus(status, error.message, "error");
+  } finally {
+    submit.disabled = false;
+  }
 });
+
+(async () => {
+  await loadConfiguration();
+  if (backendConfig?.logoUrl) {
+    document.querySelectorAll("[data-brand-logo]").forEach(image => {
+      image.src = backendConfig.logoUrl;
+      image.hidden = false;
+    });
+    document.querySelectorAll(".hero-mark .brand-fallback").forEach(mark => { mark.hidden = true; });
+    document.querySelectorAll(".intro-fallback").forEach(mark => { mark.hidden = true; });
+  }
+  try {
+    await loadServices();
+  } catch {
+    document.getElementById("serviceGrid").textContent = "Services could not be loaded.";
+  }
+  await loadPortfolio();
+})();
 </script>
 </body>
 </html>

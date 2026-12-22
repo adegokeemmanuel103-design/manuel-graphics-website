@@ -1,0 +1,14 @@
+[
+  { "name": "Simple Flyer", "price": 3000, "displayPrice": "₦3,000" },
+  { "name": "Premium Flyer", "price": 4500, "displayPrice": "₦4,500" },
+  { "name": "Flyer Design", "price": 4000, "displayPrice": "₦4,000" },
+  { "name": "Logo Design", "price": 6000, "displayPrice": "₦6,000" },
+  { "name": "Business Card Design", "price": 5000, "displayPrice": "₦5,000" },
+  { "name": "Birthday Design", "price": 5000, "displayPrice": "₦5,000" },
+  { "name": "Invitation Card", "price": 5000, "displayPrice": "₦5,000" },
+  { "name": "Social Media Banner", "price": 5000, "displayPrice": "₦5,000" },
+  { "name": "Event Poster", "price": 5000, "displayPrice": "₦5,000" },
+  { "name": "Church/Event Flyer", "price": 5000, "displayPrice": "₦5,000" },
+  { "name": "YouTube Thumbnail", "price": 3000, "displayPrice": "₦3,000" },
+  { "name": "Company Profile Design", "price": 11000, "displayPrice": "From ₦11,000" }
+]
